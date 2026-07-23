@@ -1,0 +1,39 @@
+{
+  "module": "material",
+  "description": "材料物性、通量格式参数、原始变量限制和固体材料属性。",
+  "legacy_roots": ["material_info"],
+  "fields": {
+    "equation_info.material_info.sutherland_viscosity": {"type": "number", "min": 0, "description": "Sutherland 粘度。"},
+    "equation_info.material_info.sutherland_ref_temperature": {"type": "number", "min": 0, "description": "Sutherland 参考温度。"},
+    "equation_info.material_info.sutherland_temperature": {"type": "number", "min": 0, "description": "Sutherland 温度。"},
+    "equation_info.material_info.prandtl_number": {"type": "number", "min": 0, "description": "流体普朗特数。"},
+    "equation_info.material_info.gas_constant": {"type": "number", "min": 0, "description": "气体常数。"},
+    "equation_info.material_info.specific_heats_ratio": {"type": "number", "min": 0, "description": "比热比。"},
+    "equation_info.material_info.viscosity": {"type": "number", "min": 0, "description": "常数粘度。"},
+    "equation_info.material_info.reference_density": {"type": "number", "min": 0, "description": "参考密度。"},
+    "equation_info.material_info.reference_pressure": {"type": "number", "min": 0, "description": "参考压力。"},
+    "equation_info.material_info.sound_speed": {"type": "number", "min": 0, "description": "人工声速/reference sound speed。"},
+    "equation_info.material_info.sc_turbulent": {"type": "number", "min": 0, "description": "湍流 Schmidt 数相关参数。"},
+    "equation_info.material_info.use_constant_viscosity": {"type": "boolean", "description": "是否使用常数粘度。"},
+    "equation_info.material_info.acentric_factor": {"type": "number", "description": "用于混合物性计算的偏心因子。"},
+    "equation_info.material_info.critical_temperature": {"type": "number", "min": 0, "description": "临界温度。"},
+    "equation_info.material_info.critical_pressure": {"type": "number", "min": 0, "description": "临界压力。"},
+    "equation_info.material_info.equation_state": {"type": "integer", "description": "状态方程选择。"},
+    "equation_info.material_info.fluid_type": {"type": "integer", "description": "GUI 参数。"},
+    "equation_info.material_info.enable_reaction": {"type": "boolean", "description": "是否开启化学反应。"},
+    "equation_info.material_info.ignition_temperature": {"type": "number", "min": 0, "description": "点火温度。"},
+    "equation_info.upwinding_coefficient": {"type": "number", "min": 0, "description": "迎风系数；quasi 求解器建议 1.3/1.5。"},
+    "equation_info.flux_hybrid_weight_interior": {"type": "number", "min": 0, "max": 1, "description": "内部通量混合权重。"},
+    "equation_info.flux_hybrid_weight_wall": {"type": "number", "min": 0, "max": 1, "description": "壁面通量混合权重。"},
+    "equation_info.convect_common_flux_type": {"type": "integer", "enum": [0, 1, 2], "description": "0 HLLC，1 Lax Friedrichs，2 混合。"},
+    "equation_info.primitive_constrains": {"type": "array", "description": "原始变量限制，分别对应 rho/u/v/w/p/T 和组分。"},
+    "equation_info.solid_density": {"type": "number", "min": 0, "description": "固体密度。"},
+    "equation_info.solid_heat_capacity": {"type": "number", "min": 0, "description": "固体比热。"},
+    "equation_info.solid_heat_conductivity": {"type": "number", "min": 0, "description": "固体导热系数。"}
+  },
+  "rules": [
+    {"id": "flux_weights_range", "level": "error", "description": "flux_hybrid_weight_interior 和 flux_hybrid_weight_wall 应在 [0,1]。"},
+    {"id": "primitive_constrains_pair_shape", "level": "error", "description": "primitive_constrains 每一项应为 [min,max]。"},
+    {"id": "quasi_upwind_recommendation", "level": "warning", "description": "quasi 求解器下 upwinding_coefficient 通常建议大于 1。"}
+  ]
+}

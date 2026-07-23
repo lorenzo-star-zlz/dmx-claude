@@ -1,0 +1,42 @@
+{
+  "module": "mmr",
+  "description": "网格运动规则与动态 IBM 固体运动规则。",
+  "fields": {
+    "mesh_move_rules.mesh_fixed": {"type": "array", "item_key": "rule_name", "description": "静止区域规则列表。"},
+    "mesh_move_rules.mesh_fixed[].zone_id_list": {"type": "array", "items": "integer", "description": "静止域 zone id。"},
+    "mesh_move_rules.mesh_fixed[].rule_name": {"type": "string", "description": "静止规则名。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move": {"type": "array", "item_key": "rule_name", "description": "均匀速度刚体运动规则列表。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move[].zone_id_list": {"type": "array", "items": "integer", "description": "运动 zone id。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move[].rule_name": {"type": "string", "description": "运动规则名。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move[].is_rotational": {"type": "boolean", "description": "是否旋转。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move[].translational_velocity": {"type": "array", "items": "number", "length": 3, "description": "平移速度。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move[].axis_direction": {"type": "array", "items": "number", "length": 3, "description": "旋转轴方向。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move[].axis_point": {"type": "array", "items": "number", "length": 3, "description": "旋转轴起点。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move[].angular_speed_in_rpm": {"type": "number", "description": "旋转角速度 rpm。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move[].section_angle_in_degree": {"type": "number", "description": "旋转角度。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move[].is_translational_y_wrap": {"type": "boolean", "description": "平移时是否仅在 Y 方向保持数据传递。"},
+    "mesh_move_rules.uniform_speed_rigid_body_move[].translational_y_wrap_range": {"type": "array", "items": "number", "length": 2, "description": "y_wrap 平移范围。"},
+    "dynamic_ibm_info.solid_mesh_move_rule": {"type": "array", "item_key": "mmr_id", "description": "动态 IBM 固体运动规律。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].rule_name": {"type": "string", "description": "运动规律名称。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].mmr_id": {"type": "integer", "description": "运动规律 id，用于关联 solid_group。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].is_moving": {"type": "boolean", "description": "是否运动。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].coord_center": {"type": "array", "items": "number", "length": 3, "description": "坐标中心。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].effective_time_period": {"type": "array", "items": "number", "length": 2, "description": "运动规律生效时间。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].is_rotational": {"type": "boolean", "description": "是否旋转。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].axis_direction": {"type": "array", "items": "number", "length": 3, "description": "旋转方向。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].axis_point": {"type": "array", "items": "number", "length": 3, "description": "旋转中心。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].angular_speed_in_rpm": {"type": "number", "description": "旋转速率 rpm。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].angular_acceleration_in_rpmm": {"type": "number", "description": "旋转加速度。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].is_translation": {"type": "boolean", "description": "是否平移。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].translational_velocity": {"type": "array", "items": "number", "length": 3, "description": "平移速度。"},
+    "dynamic_ibm_info.solid_mesh_move_rule[].translational_acceleration": {"type": "array", "items": "number", "length": 3, "description": "平移加速度。"},
+    "dynamic_ibm_info.solid_group": {"type": "array", "item_key": "group_name", "description": "动态 IBM 固体分组。"},
+    "dynamic_ibm_info.solid_group[].group_name": {"type": "string", "description": "固体分组名称。"},
+    "dynamic_ibm_info.solid_group[].group_zone_id": {"type": "array", "items": "integer", "description": "固体网格 zone id。"},
+    "dynamic_ibm_info.solid_group[].mmr_queue": {"type": "array", "items": "integer", "description": "复合运动规律队列，引用 mmr_id。"}
+  },
+  "rules": [
+    {"id": "axis_direction_length", "level": "error", "description": "所有 axis_direction 必须为 3 维向量。"},
+    {"id": "mmr_queue_refs_existing_rule", "level": "error", "description": "solid_group.mmr_queue 中的 id 必须存在于 solid_mesh_move_rule。"}
+  ]
+}

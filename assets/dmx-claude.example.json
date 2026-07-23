@@ -1,0 +1,10 @@
+{
+  "llm_url": "http://127.0.0.1:8000/v1",
+  "llm_model": "Qwen/Qwen3.6-35B-A3B",
+  "llm_api_key": "EMPTY",
+  "prompt_profile": "base",
+  "timeout_seconds": 60,
+  "tool_scripts_dir": "/nfs1/scripts",
+  "tool_timeout_seconds": 3600,
+  "allow_danger_tools": false
+}

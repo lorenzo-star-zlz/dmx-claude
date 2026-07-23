@@ -1,0 +1,25 @@
+{
+  "module": "soln_init",
+  "description": "初场配置和 GUI 分区初场信息。",
+  "fields": {
+    "soln_init_info.init_from_file": {"type": "boolean", "description": "是否从文件初始化。"},
+    "soln_init_info.init_physical_time": {"type": "number", "description": "无用参数，保留兼容。"},
+    "soln_init_info.initial_variables": {"type": "array", "items": "number", "description": "均匀初场变量，基础变量 rho/u/v/w/p/T 后接组分质量分数。"},
+    "soln_init_info.soln_file_name": {"type": "string", "description": "初始 dat 文件。"},
+    "gui_zonal_condition_list": {"type": "array", "item_key": "zoneId", "description": "GUI 分区条件列表，与求解器无关但保留兼容。"},
+    "gui_zonal_condition_list[].zoneId": {"type": "integer", "description": "流体域 id。"},
+    "gui_zonal_condition_list[].type": {"type": "integer", "description": "1 表示流体域。"},
+    "gui_zonal_condition_list[].vtu_file": {"type": "string", "description": "用于初始化的 vtu 文件路径。"},
+    "gui_zonal_condition_list[].dmh_file": {"type": "string", "description": "dmh 文件路径。"},
+    "gui_zonal_condition_list[].dat_file": {"type": "string", "description": "dat 文件路径。"},
+    "gui_zonal_condition_list[].initial_variables": {"type": "array", "items": "number", "description": "分区初场变量。"},
+    "gui_zonal_condition_list[].localFieldList": {"type": "array", "description": "局部场列表。"},
+    "gui_zonal_condition_list[].wall_distance_type": {"type": "integer", "description": "壁面距离类型。"},
+    "gui_zonal_condition_list[].wall_distance_threshold": {"type": "number", "min": 0, "description": "壁面距离阈值。"}
+  },
+  "rules": [
+    {"id": "initial_variables_length_matches_solver", "level": "error", "description": "initial_variables 长度应为 6 + solver_signature 对应组分数。"},
+    {"id": "init_from_file_requires_soln_file", "level": "error", "description": "init_from_file=true 时 soln_file_name 不能为空。"},
+    {"id": "uniform_init_requires_initial_variables", "level": "error", "description": "init_from_file=false 时 initial_variables 不能为空。"}
+  ]
+}
