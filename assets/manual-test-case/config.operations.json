@@ -1,0 +1,7 @@
+[
+  {
+    "op": "set",
+    "path": "config.time_step_coeff",
+    "value": 0.5
+  }
+]

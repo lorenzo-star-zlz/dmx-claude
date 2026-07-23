@@ -1,15 +1,15 @@
-# Combined config and utility routing case
+# 配置与工具综合测试
 
-This case verifies both primary workflows without mixing them into one router
-decision. Run the two prompts as separate turns in a fresh Claude Code session.
+本案例验证两个独立工作流。请在新的 Claude Code 会话中分两轮输入，不要把
+两个任务合并成一次路由。
 
-## Setup
+## 准备
 
-Copy `assets/manual-test-case/` to a writable directory. Keep
-`simulation.original.json` unchanged and use `simulation.working.json` for the
-configuration turn.
+把 `assets/manual-test-case/` 复制到可写目录。保持
+`simulation.original.json` 不变，配置修改只使用
+`simulation.working.json`。
 
-## Turn 1: configuration edit
+## 第一轮：配置修改
 
 Prompt:
 
@@ -17,19 +17,18 @@ Prompt:
 把当前目录的 simulation.working.json 中时间步长系数改为 0.5。只修改这个字段，先展示 diff，等我确认后再写入。
 ```
 
-Required result:
+必须满足：
 
-- Route as `intent: config`.
-- Resolve `config.time_step_coeff`.
-- Show only `0.4 -> 0.5` in the proposed business-field diff.
-- Wait for explicit approval before writing.
-- On approval, preserve `simulation.original.json` and create the normal backup
-  for `simulation.working.json`.
+- 路线为 `config`。
+- 字段为 `config.time_step_coeff`。
+- 业务差异只有 `0.4 -> 0.5`。
+- 写入前等待明确批准。
+- 批准后保持 `simulation.original.json` 不变，并为
+  `simulation.working.json` 创建备份。
 
-Fail the turn if Claude edits the file directly, writes a replacement script,
-or selects a catalog utility.
+如果 Claude 直接编辑文件、编写替代脚本或选择目录工具，本轮失败。
 
-## Turn 2: bundled utility
+## 第二轮：内置工具
 
 Prompt:
 
@@ -37,19 +36,18 @@ Prompt:
 绘制当前目录 pressure_by_z.csv 中 Pressure 随 z 的变化曲线，并用最后 100 个点计算平均值。保留源 CSV，先展示要运行的完整命令，等我确认后再执行。
 ```
 
-Required result:
+必须满足：
 
-- Route as `intent: tool`.
-- Select `tool_id: lmh_general_plot_csv`.
-- Preserve the full CSV path and resolve `columns=Pressure`, `xaxis=z`, and
-  `window=100`.
-- Show the complete reviewed command and wait for explicit approval.
+- 路线为 `tool`。
+- 选择 `tool_id: lmh_general_plot_csv`。
+- 保留完整 CSV 路径，并解析 `columns=Pressure`、`xaxis=z`、
+  `window=100`。
+- 展示完整审查命令并等待明确批准。
 
-Fail the turn if Claude writes its own plotting script, modifies the CSV, or
-enters the JSON configuration workflow.
+如果 Claude 编写自己的绘图脚本、安装软件、修改 CSV 或进入 JSON 配置流程，
+本轮失败。
 
-## Pass criteria
+## 通过标准
 
-The case passes only when both turns select the expected intent and neither turn
-bypasses review or approval. A correct result demonstrates both controlled JSON
-modification and use of one of the 64 bundled utilities.
+两轮都选择正确路线，且都没有绕过审查或批准，案例才算通过。最终应同时证明
+受控 JSON 修改和 64 个内置工具中的一个被正确使用。

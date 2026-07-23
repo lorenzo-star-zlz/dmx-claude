@@ -1,23 +1,14 @@
 {
   "generated_at": "2026-07-21 10:21:13",
-  "source": "/nfs1/scripts + 飞书 wiki《scripts脚本说明合集》(node I8ifw3Vclida4ikJJOccVto5nvc)",
-  "note": "只读引用，不修改 /nfs1/scripts 原文件。脚本已通过 rankyee_env.sh 加入 PATH，可直接以文件名调用。本模块只生成命令，不代为执行。",
+  "source": "bundled",
+  "note": "???????????? Skill ???",
   "tool_count": 64,
   "documented_count": 22,
-  "gpt_analyzed_count": 42,
-  "gpt_analysis_model": "GPT-5 (Codex session)",
-  "param_sources": {
-    "wiki": 22,
-    "source-read": 21,
-    "argparse": 8,
-    "help-usage": 8,
-    "manual": 5
-  },
   "tools": [
     {
       "id": "lmh_merge_mpi_probe_force_data",
       "file": "lmh_merge_mpi_probe_force_data.py",
-      "path": "/nfs1/scripts/lmh_merge_mpi_probe_force_data.py",
+      "path": "lmh_merge_mpi_probe_force_data.py",
       "invoke": "lmh_merge_mpi_probe_force_data.py",
       "group": "MPI 后处理",
       "documented": true,
@@ -74,18 +65,17 @@
       "examples": [
         "lmh_merge_mpi_probe_force_data.py -s solns/ -f probe"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "合并 MPI 跨节点运行产生的各 part 的 probe/force 数据（合并 wall_forces 请改用 _v01 版）。\n\n参数：\n- 结果目录 -s（必填）\n- MPI 进程数 -np（可选）：默认自动检测\n- 数据类型 -f（可选）：默认 all；可选值：probe, force, all\n- 显示详细过程 --verbose（可选）\n\n示例：\n- lmh_merge_mpi_probe_force_data.py -s solns/ -f probe",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "合并 MPI 跨节点运行产生的各 part 的 probe/force 数据（合并 wall_forces 请改用 _v01 版）。\n\n参数：\n- 结果目录 -s（必填）\n- MPI 进程数 -np（可选）：默认自动检测\n- 数据类型 -f（可选）：默认 all；可选值：probe, force, all\n- 显示详细过程 --verbose（可选）\n\n示例：\n- lmh_merge_mpi_probe_force_data.py -s solns/ -f probe"
       }
     },
     {
       "id": "lmh_merge_mpi_probe_force_data_v01",
       "file": "lmh_merge_mpi_probe_force_data_v01.py",
-      "path": "/nfs1/scripts/lmh_merge_mpi_probe_force_data_v01.py",
+      "path": "lmh_merge_mpi_probe_force_data_v01.py",
       "invoke": "lmh_merge_mpi_probe_force_data_v01.py",
       "group": "MPI 后处理",
       "documented": true,
@@ -140,18 +130,17 @@
       "examples": [
         "lmh_merge_mpi_probe_force_data_v01.py -s solns/ -f force"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "合并 MPI 各 part 的 probe/force 数据 v01（合并 wall_forces 用此版本，用法同基础版）。\n\n参数：\n- 结果目录 -s（必填）\n- MPI 进程数 -np（可选）\n- 数据类型 -f（可选）：可选值：probe, force, all\n- 显示详细过程 --verbose（可选）\n\n示例：\n- lmh_merge_mpi_probe_force_data_v01.py -s solns/ -f force",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "合并 MPI 各 part 的 probe/force 数据 v01（合并 wall_forces 用此版本，用法同基础版）。\n\n参数：\n- 结果目录 -s（必填）\n- MPI 进程数 -np（可选）\n- 数据类型 -f（可选）：可选值：probe, force, all\n- 显示详细过程 --verbose（可选）\n\n示例：\n- lmh_merge_mpi_probe_force_data_v01.py -s solns/ -f force"
       }
     },
     {
       "id": "lmh_merge_physical_time_data",
       "file": "lmh_merge_physical_time_data.py",
-      "path": "/nfs1/scripts/lmh_merge_physical_time_data.py",
+      "path": "lmh_merge_physical_time_data.py",
       "invoke": "lmh_merge_physical_time_data.py",
       "group": "MPI 后处理",
       "documented": true,
@@ -176,18 +165,17 @@
       "examples": [
         "lmh_merge_physical_time_data.py --help"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "合并多个文件夹中的报告文件（按物理时间）。\n\n参数：\n- 参数 （可选）：见 --help\n\n示例：\n- lmh_merge_physical_time_data.py --help",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "合并多个文件夹中的报告文件（按物理时间）。\n\n参数：\n- 参数 （可选）：见 --help\n\n示例：\n- lmh_merge_physical_time_data.py --help"
       }
     },
     {
       "id": "cc_png_mp4",
       "file": "cc_png_mp4.py",
-      "path": "/nfs1/scripts/cc_png_mp4.py",
+      "path": "cc_png_mp4.py",
       "invoke": "cc_png_mp4.py",
       "group": "后处理绘图",
       "documented": true,
@@ -231,18 +219,17 @@
       "examples": [
         "cc_png_mp4.py -in . -out out.mp4 --fps 24"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "将目录内 ID-XXX.png 图片序列合成为 MP4 视频。\n\n参数：\n- 图片文件夹 -in（必填）\n- 输出视频名 -out（必填）\n- 帧率 --fps（可选）：默认 24\n\n示例：\n- cc_png_mp4.py -in . -out out.mp4 --fps 24",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "将目录内 ID-XXX.png 图片序列合成为 MP4 视频。\n\n参数：\n- 图片文件夹 -in（必填）\n- 输出视频名 -out（必填）\n- 帧率 --fps（可选）：默认 24\n\n示例：\n- cc_png_mp4.py -in . -out out.mp4 --fps 24"
       }
     },
     {
       "id": "lmh_gen_soln_pvd",
       "file": "lmh_gen_soln_pvd.py",
-      "path": "/nfs1/scripts/lmh_gen_soln_pvd.py",
+      "path": "lmh_gen_soln_pvd.py",
       "invoke": "lmh_gen_soln_pvd.py",
       "group": "后处理绘图",
       "documented": true,
@@ -268,18 +255,17 @@
       "examples": [
         "lmh_gen_soln_pvd.py --help"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "从指定目录的 .dmh.dat 生成 ParaView 可读的 .pvd 时间序列文件。\n\n参数：\n- 参数 （可选）：见 --help\n\n示例：\n- lmh_gen_soln_pvd.py --help",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "从指定目录的 .dmh.dat 生成 ParaView 可读的 .pvd 时间序列文件。\n\n参数：\n- 参数 （可选）：见 --help\n\n示例：\n- lmh_gen_soln_pvd.py --help"
       }
     },
     {
       "id": "lmh_general_plot_csv",
       "file": "lmh_general_plot_csv.py",
-      "path": "/nfs1/scripts/lmh_general_plot_csv.py",
+      "path": "lmh_general_plot_csv.py",
       "invoke": "lmh_general_plot_csv.py",
       "group": "后处理绘图",
       "documented": true,
@@ -341,18 +327,17 @@
         "lmh_general_plot_csv.py data.csv --all",
         "lmh_general_plot_csv.py data.csv -c 列1 -x 时间 -w 100"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "绘制单个 CSV 中指定列的图表（输出在脚本目录下）。\n\n参数：\n- CSV 文件 位置参数（必填）\n- 要绘制的列 -c（可选）：用空格分隔多列\n- X 轴列名 -x（可选）\n- 绘制所有数值列 -a（可选）\n- 平均窗口大小 -w（可选）：最后 N 个点平均\n\n示例：\n- lmh_general_plot_csv.py data.csv --all\n- lmh_general_plot_csv.py data.csv -c 列1 -x 时间 -w 100",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "绘制单个 CSV 中指定列的图表（输出在脚本目录下）。\n\n参数：\n- CSV 文件 位置参数（必填）\n- 要绘制的列 -c（可选）：用空格分隔多列\n- X 轴列名 -x（可选）\n- 绘制所有数值列 -a（可选）\n- 平均窗口大小 -w（可选）：最后 N 个点平均\n\n示例：\n- lmh_general_plot_csv.py data.csv --all\n- lmh_general_plot_csv.py data.csv -c 列1 -x 时间 -w 100"
       }
     },
     {
       "id": "lmh_general_plot_csv_v01",
       "file": "lmh_general_plot_csv_v01.py",
-      "path": "/nfs1/scripts/lmh_general_plot_csv_v01.py",
+      "path": "lmh_general_plot_csv_v01.py",
       "invoke": "lmh_general_plot_csv_v01.py",
       "group": "后处理绘图",
       "documented": true,
@@ -411,18 +396,17 @@
       "examples": [
         "lmh_general_plot_csv_v01.py ./results/ -a -w 50"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "绘制 CSV 图表 v01：支持传入文件夹批量处理其中所有 CSV。\n\n参数：\n- CSV 文件或文件夹 位置参数（必填）\n- 要绘制的列 -c（可选）\n- X 轴列名 -x（可选）\n- 绘制所有数值列 -a（可选）\n- 平均窗口大小 -w（可选）\n\n示例：\n- lmh_general_plot_csv_v01.py ./results/ -a -w 50",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "绘制 CSV 图表 v01：支持传入文件夹批量处理其中所有 CSV。\n\n参数：\n- CSV 文件或文件夹 位置参数（必填）\n- 要绘制的列 -c（可选）\n- X 轴列名 -x（可选）\n- 绘制所有数值列 -a（可选）\n- 平均窗口大小 -w（可选）\n\n示例：\n- lmh_general_plot_csv_v01.py ./results/ -a -w 50"
       }
     },
     {
       "id": "lmh_reorganize_pics",
       "file": "lmh_reorganize_pics.py",
-      "path": "/nfs1/scripts/lmh_reorganize_pics.py",
+      "path": "lmh_reorganize_pics.py",
       "invoke": "lmh_reorganize_pics.py",
       "group": "后处理绘图",
       "documented": true,
@@ -447,18 +431,17 @@
       "examples": [
         "lmh_reorganize_pics.py -p ./pics"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "重新整理后处理图片目录。\n\n参数：\n- 图片目录 -p（必填）\n\n示例：\n- lmh_reorganize_pics.py -p ./pics",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "重新整理后处理图片目录。\n\n参数：\n- 图片目录 -p（必填）\n\n示例：\n- lmh_reorganize_pics.py -p ./pics"
       }
     },
     {
       "id": "remove_csv_duplicated_points",
       "file": "remove_csv_duplicated_points.py",
-      "path": "/nfs1/scripts/remove_csv_duplicated_points.py",
+      "path": "remove_csv_duplicated_points.py",
       "invoke": "remove_csv_duplicated_points.py",
       "group": "数据清洗",
       "documented": true,
@@ -484,18 +467,17 @@
       "examples": [
         "remove_csv_duplicated_points.py --help"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "处理 CSV：按 z 坐标排序并去除重复点。\n\n参数：\n- 参数 （可选）：见 --help\n\n示例：\n- remove_csv_duplicated_points.py --help",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "处理 CSV：按 z 坐标排序并去除重复点。\n\n参数：\n- 参数 （可选）：见 --help\n\n示例：\n- remove_csv_duplicated_points.py --help"
       }
     },
     {
       "id": "cal_cdcl_v2",
       "file": "cal_cdcl_v2.py",
-      "path": "/nfs1/scripts/cal_cdcl_v2.py",
+      "path": "cal_cdcl_v2.py",
       "invoke": "cal_cdcl_v2.py",
       "group": "气动力后处理",
       "documented": true,
@@ -522,18 +504,17 @@
       "examples": [
         "cal_cdcl_v2.py --help"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "将指定目录下 CSV 的压力信息计算为气动力系数，并导出图像。\n\n参数：\n- 参数 （可选）：见 --help\n\n示例：\n- cal_cdcl_v2.py --help",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "将指定目录下 CSV 的压力信息计算为气动力系数，并导出图像。\n\n参数：\n- 参数 （可选）：见 --help\n\n示例：\n- cal_cdcl_v2.py --help"
       }
     },
     {
       "id": "cc_wall_forces",
       "file": "cc_wall_forces.py",
-      "path": "/nfs1/scripts/cc_wall_forces.py",
+      "path": "cc_wall_forces.py",
       "invoke": "cc_wall_forces.py",
       "group": "气动力后处理",
       "documented": true,
@@ -560,18 +541,17 @@
       "examples": [
         "cc_wall_forces.py -s ./"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "提取指定目录内 wall_force.csv（含所有 BC ID 的合力）。进阶用法见气动力 wiki。\n\n参数：\n- 源目录 -s（必填）\n\n示例：\n- cc_wall_forces.py -s ./",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "提取指定目录内 wall_force.csv（含所有 BC ID 的合力）。进阶用法见气动力 wiki。\n\n参数：\n- 源目录 -s（必填）\n\n示例：\n- cc_wall_forces.py -s ./"
       }
     },
     {
       "id": "cc_PSD_Batch",
       "file": "cc_PSD_Batch.py",
-      "path": "/nfs1/scripts/cc_PSD_Batch.py",
+      "path": "cc_PSD_Batch.py",
       "invoke": "cc_PSD_Batch.py",
       "group": "测点后处理",
       "documented": true,
@@ -599,18 +579,17 @@
       "examples": [
         "cc_PSD_Batch.py -s ./GPU_Probe"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "批量读取目录下所有 CSV，做 FFT 与功率谱密度(PSD)分析，通常接在 cc_ProbeSplit_v01 之后。\n\n参数：\n- CSV 目录 -s（必填）\n\n示例：\n- cc_PSD_Batch.py -s ./GPU_Probe",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "批量读取目录下所有 CSV，做 FFT 与功率谱密度(PSD)分析，通常接在 cc_ProbeSplit_v01 之后。\n\n参数：\n- CSV 目录 -s（必填）\n\n示例：\n- cc_PSD_Batch.py -s ./GPU_Probe"
       }
     },
     {
       "id": "cc_ProbeSplit_MultiDir_ResetTime",
       "file": "cc_ProbeSplit_MultiDir_ResetTime.py",
-      "path": "/nfs1/scripts/cc_ProbeSplit_MultiDir_ResetTime.py",
+      "path": "cc_ProbeSplit_MultiDir_ResetTime.py",
       "invoke": "cc_ProbeSplit_MultiDir_ResetTime.py",
       "group": "测点后处理",
       "documented": true,
@@ -656,18 +635,17 @@
       "examples": [
         "cc_ProbeSplit_MultiDir_ResetTime.py -r /data2/run1 ps@node022:/data2/run2 -i 2"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "跨节点/多批次续算的测点数据合并提取（自动清理临时文件）。\n\n参数：\n- 续算目录列表 -r（必填）：按续算顺序，空格分隔，支持本地或 远程 node:path\n- 目标 tag_id -i（必填）\n- 读取块大小 -c（可选）\n\n示例：\n- cc_ProbeSplit_MultiDir_ResetTime.py -r /data2/run1 ps@node022:/data2/run2 -i 2",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "跨节点/多批次续算的测点数据合并提取（自动清理临时文件）。\n\n参数：\n- 续算目录列表 -r（必填）：按续算顺序，空格分隔，支持本地或 远程 node:path\n- 目标 tag_id -i（必填）\n- 读取块大小 -c（可选）\n\n示例：\n- cc_ProbeSplit_MultiDir_ResetTime.py -r /data2/run1 ps@node022:/data2/run2 -i 2"
       }
     },
     {
       "id": "cc_ProbeSplit_v01",
       "file": "cc_ProbeSplit_v01.py",
-      "path": "/nfs1/scripts/cc_ProbeSplit_v01.py",
+      "path": "cc_ProbeSplit_v01.py",
       "invoke": "cc_ProbeSplit_v01.py",
       "group": "测点后处理",
       "documented": true,
@@ -722,18 +700,17 @@
       "examples": [
         "cc_ProbeSplit_v01.py -s solns_Probe/ -i 2"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "按 tagID 或 pointID 从 gpu.probe.csv 中拆分提取单个测点的时域信号（大数据优化）。\n\n参数：\n- 源目录 -s（必填）\n- 目标 tag_id -i（可选）：与 -p 互斥\n- 目标 point_id -p（可选）：支持 1,2,3 / 10-25 / 混合\n- 读取块大小 -c（可选）：默认 100000 行，可忽略\n\n示例：\n- cc_ProbeSplit_v01.py -s solns_Probe/ -i 2",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "按 tagID 或 pointID 从 gpu.probe.csv 中拆分提取单个测点的时域信号（大数据优化）。\n\n参数：\n- 源目录 -s（必填）\n- 目标 tag_id -i（可选）：与 -p 互斥\n- 目标 point_id -p（可选）：支持 1,2,3 / 10-25 / 混合\n- 读取块大小 -c（可选）：默认 100000 行，可忽略\n\n示例：\n- cc_ProbeSplit_v01.py -s solns_Probe/ -i 2"
       }
     },
     {
       "id": "cc_UDFProbe",
       "file": "cc_UDFProbe.py",
-      "path": "/nfs1/scripts/cc_UDFProbe.py",
+      "path": "cc_UDFProbe.py",
       "invoke": "cc_UDFProbe.py",
       "group": "测点后处理",
       "documented": true,
@@ -770,18 +747,17 @@
       "examples": [
         "cc_UDFProbe.py -name Out -s ."
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "处理高度自定义 CSV（如 ParaView 出口面积分、turboreport 导出），合并并生成趋势图。\n\n参数：\n- 文件名前缀 -name（必填）：如 IntegrateOut\n- 数据目录 -s（必填）\n\n示例：\n- cc_UDFProbe.py -name Out -s .",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "处理高度自定义 CSV（如 ParaView 出口面积分、turboreport 导出），合并并生成趋势图。\n\n参数：\n- 文件名前缀 -name（必填）：如 IntegrateOut\n- 数据目录 -s（必填）\n\n示例：\n- cc_UDFProbe.py -name Out -s ."
       }
     },
     {
       "id": "lmh_cal_monitor_dt",
       "file": "lmh_cal_monitor_dt.py",
-      "path": "/nfs1/scripts/lmh_cal_monitor_dt.py",
+      "path": "lmh_cal_monitor_dt.py",
       "invoke": "lmh_cal_monitor_dt.py",
       "group": "监控分析",
       "documented": true,
@@ -810,18 +786,17 @@
       "examples": [
         "lmh_cal_monitor_dt.py -l stg37_log"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "从 log 日志抽取关键时间信息，计算平均输出间隔与总时间（基础版，推荐用 v2）。\n\n参数：\n- 日志文件 -l（必填）：求解器日志文件路径\n\n示例：\n- lmh_cal_monitor_dt.py -l stg37_log",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "从 log 日志抽取关键时间信息，计算平均输出间隔与总时间（基础版，推荐用 v2）。\n\n参数：\n- 日志文件 -l（必填）：求解器日志文件路径\n\n示例：\n- lmh_cal_monitor_dt.py -l stg37_log"
       }
     },
     {
       "id": "lmh_cal_monitor_dt_v2",
       "file": "lmh_cal_monitor_dt_v2.py",
-      "path": "/nfs1/scripts/lmh_cal_monitor_dt_v2.py",
+      "path": "lmh_cal_monitor_dt_v2.py",
       "invoke": "lmh_cal_monitor_dt_v2.py",
       "group": "监控分析",
       "documented": true,
@@ -877,18 +852,17 @@
       "examples": [
         "lmh_cal_monitor_dt_v2.py -l stg37_log -r"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "从日志提取完整 JSON 配置并分析：平均墙时、剩余时间、旋转 RPM 等（推荐版）。\n\n参数：\n- 日志文件 -l（必填）\n- 输出 JSON 路径 -j（可选）：不填则默认生成 extracted_fromLog.json\n- 分析旋转 RPM -r（可选）：旋转机械算例：查看旋转一圈所需时间\n- 取指定 JSON key -k（可选）：点分隔路径\n\n示例：\n- lmh_cal_monitor_dt_v2.py -l stg37_log -r",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "从日志提取完整 JSON 配置并分析：平均墙时、剩余时间、旋转 RPM 等（推荐版）。\n\n参数：\n- 日志文件 -l（必填）\n- 输出 JSON 路径 -j（可选）：不填则默认生成 extracted_fromLog.json\n- 分析旋转 RPM -r（可选）：旋转机械算例：查看旋转一圈所需时间\n- 取指定 JSON key -k（可选）：点分隔路径\n\n示例：\n- lmh_cal_monitor_dt_v2.py -l stg37_log -r"
       }
     },
     {
       "id": "lmh_cal_monitor_dt_v3",
       "file": "lmh_cal_monitor_dt_v3.py",
-      "path": "/nfs1/scripts/lmh_cal_monitor_dt_v3.py",
+      "path": "lmh_cal_monitor_dt_v3.py",
       "invoke": "lmh_cal_monitor_dt_v3.py",
       "group": "监控分析",
       "documented": true,
@@ -936,18 +910,17 @@
       "examples": [
         "lmh_cal_monitor_dt_v3.py -l stg37_log -r"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "日志时间/RPM 分析 v3（在 v2 基础上迭代）。\n\n参数：\n- 日志文件 -l（必填）\n- 输出 JSON 路径 -j（可选）\n- 分析旋转 RPM -r（可选）\n- 取指定 JSON key -k（可选）\n\n示例：\n- lmh_cal_monitor_dt_v3.py -l stg37_log -r",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "日志时间/RPM 分析 v3（在 v2 基础上迭代）。\n\n参数：\n- 日志文件 -l（必填）\n- 输出 JSON 路径 -j（可选）\n- 分析旋转 RPM -r（可选）\n- 取指定 JSON key -k（可选）\n\n示例：\n- lmh_cal_monitor_dt_v3.py -l stg37_log -r"
       }
     },
     {
       "id": "lmh_dmx_resource_monitor",
       "file": "lmh_dmx_resource_monitor.py",
-      "path": "/nfs1/scripts/lmh_dmx_resource_monitor.py",
+      "path": "lmh_dmx_resource_monitor.py",
       "invoke": "lmh_dmx_resource_monitor.py",
       "group": "监控分析",
       "documented": true,
@@ -975,18 +948,17 @@
       "examples": [
         "lmh_dmx_resource_monitor.py"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "根据 dmxsol 日志自动定位 PID，综合显示仿真、CPU、内存和 GPU 信息。\n\n参数：\n- 附加参数 （可选）：按脚本 --help 传入\n\n示例：\n- lmh_dmx_resource_monitor.py",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "根据 dmxsol 日志自动定位 PID，综合显示仿真、CPU、内存和 GPU 信息。\n\n参数：\n- 附加参数 （可选）：按脚本 --help 传入\n\n示例：\n- lmh_dmx_resource_monitor.py"
       }
     },
     {
       "id": "lmh_clean_solns_dmhdats",
       "file": "lmh_clean_solns_dmhdats.py",
-      "path": "/nfs1/scripts/lmh_clean_solns_dmhdats.py",
+      "path": "lmh_clean_solns_dmhdats.py",
       "invoke": "lmh_clean_solns_dmhdats.py",
       "group": "结果清理",
       "documented": true,
@@ -1040,18 +1012,17 @@
         "lmh_clean_solns_dmhdats.py -s solns/ -c",
         "lmh_clean_solns_dmhdats.py -s solns/ -l 2"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "清理计算结果 .dmh.dat：可按 ID 删除或只保留最后 N 步。⚠会删除文件，务必先用 -c 检查。\n\n参数：\n- 结果目录 -s（必填）\n- 仅检查 ID 范围 -c（可选）：安全：先跑这个看有哪些 ID\n- 要删除的 ID -i（可选）：如 5 / 3-7 / 1,4-6,9,11:2:21\n- 只保留最后 N 个 -l（可选）\n\n示例：\n- lmh_clean_solns_dmhdats.py -s solns/ -c\n- lmh_clean_solns_dmhdats.py -s solns/ -l 2",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "清理计算结果 .dmh.dat：可按 ID 删除或只保留最后 N 步。⚠会删除文件，务必先用 -c 检查。\n\n参数：\n- 结果目录 -s（必填）\n- 仅检查 ID 范围 -c（可选）：安全：先跑这个看有哪些 ID\n- 要删除的 ID -i（可选）：如 5 / 3-7 / 1,4-6,9,11:2:21\n- 只保留最后 N 个 -l（可选）\n\n示例：\n- lmh_clean_solns_dmhdats.py -s solns/ -c\n- lmh_clean_solns_dmhdats.py -s solns/ -l 2"
       }
     },
     {
       "id": "turboMeshTool_extractSplitBC",
       "file": "turboMeshTool_extractSplitBC.py",
-      "path": "/nfs1/scripts/turboMeshTool_extractSplitBC.py",
+      "path": "turboMeshTool_extractSplitBC.py",
       "invoke": "turboMeshTool_extractSplitBC.py",
       "group": "网格工具",
       "documented": true,
@@ -1079,18 +1050,17 @@
       "examples": [
         "turboMeshTool_extractSplitBC.py --help"
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "从拆分体网格批量提取边界皮肤（每个 BC 一个）。\n\n参数：\n- 参数 （可选）：见 --help\n\n示例：\n- turboMeshTool_extractSplitBC.py --help",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "从拆分体网格批量提取边界皮肤（每个 BC 一个）。\n\n参数：\n- 参数 （可选）：见 --help\n\n示例：\n- turboMeshTool_extractSplitBC.py --help"
       }
     },
     {
       "id": "lmh_execute_cmd_multi_node",
       "file": "lmh_execute_cmd_multi_node.py",
-      "path": "/nfs1/scripts/lmh_execute_cmd_multi_node.py",
+      "path": "lmh_execute_cmd_multi_node.py",
       "invoke": "lmh_execute_cmd_multi_node.py",
       "group": "集群运维",
       "documented": true,
@@ -1129,18 +1099,17 @@
       "examples": [
         "lmh_execute_cmd_multi_node.py -n 21-68 --cmd \"df -h\""
       ],
-      "param_source": "wiki",
+      "param_source": "bundled",
       "reference": {
-        "kind": "feishu",
-        "title": "飞书说明（已导入）",
-        "content": "在选定的 node021-node068 节点上批量执行命令。⚠会在多节点真实执行，命令务必用引号包裹。\n\n参数：\n- 节点范围 -n（必填）：支持 21-31,34,35-43 或单个 25，范围 21-68\n- 要执行的命令 --cmd（必填）：用引号包裹，含空格/特殊字符时尤其注意\n\n示例：\n- lmh_execute_cmd_multi_node.py -n 21-68 --cmd \"df -h\"",
-        "url": "https://rankyee1.feishu.cn/wiki/I8ifw3Vclida4ikJJOccVto5nvc"
+        "kind": "bundled",
+        "title": "????",
+        "content": "在选定的 node021-node068 节点上批量执行命令。⚠会在多节点真实执行，命令务必用引号包裹。\n\n参数：\n- 节点范围 -n（必填）：支持 21-31,34,35-43 或单个 25，范围 21-68\n- 要执行的命令 --cmd（必填）：用引号包裹，含空格/特殊字符时尤其注意\n\n示例：\n- lmh_execute_cmd_multi_node.py -n 21-68 --cmd \"df -h\""
       }
     },
     {
       "id": "FoundationAdaptorPost",
       "file": "FoundationAdaptorPost.sh",
-      "path": "/nfs1/scripts/FoundationAdaptorPost.sh",
+      "path": "FoundationAdaptorPost.sh",
       "invoke": "FoundationAdaptorPost.sh",
       "group": "Shell 杂项",
       "documented": false,
@@ -1181,29 +1150,19 @@
         }
       ],
       "examples": [],
-      "param_source": "help-usage",
-      "help_text": "Usage: /nfs1/scripts/FoundationAdaptorPost.sh dmhFile solnDir solnID -1/-2/-3 (ave)\n\nRemember to export LD LIBRARY PATH first \n\nexport LD_LIBRARY_PATH=/nfs1/dmxsolver2023-releases/dmxsol-release-af8bc97f-1780/",
-      "usage": "/nfs1/scripts/FoundationAdaptorPost.sh dmhFile solnDir solnID -1/-2/-3 (ave) Remember to export LD LIBRARY PATH first export LD_LIBRARY_PATH=/nfs1/dmxsolver2023-releases/dmxsol-release-af8bc97f-1780/",
+      "param_source": "bundled",
+      "help_text": "Usage: FoundationAdaptorPost.sh dmhFile solnDir solnID -1/-2/-3 (ave)",
+      "usage": "FoundationAdaptorPost.sh dmhFile solnDir solnID -1/-2/-3 (ave)",
       "reference": {
-        "kind": "help",
-        "title": "--help / usage 原文",
-        "content": "Usage: /nfs1/scripts/FoundationAdaptorPost.sh dmhFile solnDir solnID -1/-2/-3 (ave)\n\nRemember to export LD LIBRARY PATH first \n\nexport LD_LIBRARY_PATH=/nfs1/dmxsolver2023-releases/dmxsol-release-af8bc97f-1780/"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "help+source",
-      "analysis_confidence": 0.96,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "调用 FoundationAdapter，把指定 DMH 网格和某个求解结果转换为边界/体数据输出；支持普通或平均结果以及 -1/-2/-3 输出选项。",
-        "confidence": 0.96,
-        "basis": "help+source"
+        "kind": "bundled",
+        "title": "????",
+        "content": "Usage: FoundationAdaptorPost.sh dmhFile solnDir solnID -1/-2/-3 (ave)"
       }
     },
     {
       "id": "copyRunDir",
       "file": "copyRunDir.sh",
-      "path": "/nfs1/scripts/copyRunDir.sh",
+      "path": "copyRunDir.sh",
       "invoke": "copyRunDir.sh",
       "group": "Shell 杂项",
       "documented": false,
@@ -1235,29 +1194,19 @@
         }
       ],
       "examples": [],
-      "param_source": "help-usage",
-      "help_text": "Usage: /nfs1/scripts/copyRunDir.sh sourceRunDir targetRunName \n\nE.g:\n /nfs1/scripts/copyRunDir.sh run_01-yp20_20220913-055417 02-yp30\n /nfs1/scripts/copyRunDir.sh run_01-yp20_20220913-055417 03-yp20-highMach",
-      "usage": "/nfs1/scripts/copyRunDir.sh sourceRunDir targetRunName E.g: /nfs1/scripts/copyRunDir.sh run_01-yp20_20220913-055417 02-yp30 /nfs1/scripts/copyRunDir.sh run_01-yp20_20220913-055417 03-yp20-highMach",
+      "param_source": "bundled",
+      "help_text": "Usage: copyRunDir.sh sourceRunDir targetRunName \n\nE.g:\n copyRunDir.sh run_01-yp20_20220913-055417 02-yp30\n copyRunDir.sh run_01-yp20_20220913-055417 03-yp20-highMach",
+      "usage": "copyRunDir.sh sourceRunDir targetRunName E.g: copyRunDir.sh run_01-yp20_20220913-055417 02-yp30 copyRunDir.sh run_01-yp20_20220913-055417 03-yp20-highMach",
       "reference": {
-        "kind": "help",
-        "title": "--help / usage 原文",
-        "content": "Usage: /nfs1/scripts/copyRunDir.sh sourceRunDir targetRunName \n\nE.g:\n /nfs1/scripts/copyRunDir.sh run_01-yp20_20220913-055417 02-yp30\n /nfs1/scripts/copyRunDir.sh run_01-yp20_20220913-055417 03-yp20-highMach"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "help+source",
-      "analysis_confidence": 0.91,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "复制一个已有运行目录为新的算例运行目录，并清理压缩包等不需要继承的文件。",
-        "confidence": 0.91,
-        "basis": "help+source"
+        "kind": "bundled",
+        "title": "????",
+        "content": "Usage: copyRunDir.sh sourceRunDir targetRunName \n\nE.g:\n copyRunDir.sh run_01-yp20_20220913-055417 02-yp30\n copyRunDir.sh run_01-yp20_20220913-055417 03-yp20-highMach"
       }
     },
     {
       "id": "getSolnTimeStatistic",
       "file": "getSolnTimeStatistic.sh",
-      "path": "/nfs1/scripts/getSolnTimeStatistic.sh",
+      "path": "getSolnTimeStatistic.sh",
       "invoke": "getSolnTimeStatistic.sh",
       "group": "Shell 杂项",
       "documented": false,
@@ -1281,29 +1230,19 @@
         }
       ],
       "examples": [],
-      "param_source": "help-usage",
-      "help_text": "Usage: /nfs1/scripts/getSolnTimeStatistic.sh solnDir \n\nE.g:\n /nfs1/scripts/getSolnTimeStatistic.sh solns",
-      "usage": "/nfs1/scripts/getSolnTimeStatistic.sh solnDir E.g: /nfs1/scripts/getSolnTimeStatistic.sh solns",
+      "param_source": "bundled",
+      "help_text": "Usage: getSolnTimeStatistic.sh solnDir \n\nE.g:\n getSolnTimeStatistic.sh solns",
+      "usage": "getSolnTimeStatistic.sh solnDir E.g: getSolnTimeStatistic.sh solns",
       "reference": {
-        "kind": "help",
-        "title": "--help / usage 原文",
-        "content": "Usage: /nfs1/scripts/getSolnTimeStatistic.sh solnDir \n\nE.g:\n /nfs1/scripts/getSolnTimeStatistic.sh solns"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "help+source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "统计 soln 目录中连续 .dmh.dat 结果文件的生成时间间隔、平均间隔和总耗时。",
-        "confidence": 0.99,
-        "basis": "help+source"
+        "kind": "bundled",
+        "title": "????",
+        "content": "Usage: getSolnTimeStatistic.sh solnDir \n\nE.g:\n getSolnTimeStatistic.sh solns"
       }
     },
     {
       "id": "lmh_duplicate_case_cmd",
       "file": "lmh_duplicate_case_cmd.sh",
-      "path": "/nfs1/scripts/lmh_duplicate_case_cmd.sh",
+      "path": "lmh_duplicate_case_cmd.sh",
       "invoke": "lmh_duplicate_case_cmd.sh",
       "group": "Shell 杂项",
       "documented": false,
@@ -1328,28 +1267,18 @@
         }
       ],
       "examples": [],
-      "param_source": "manual",
+      "param_source": "bundled",
       "probe_note": "no help handling detected; not executed",
       "reference": {
-        "kind": "manual",
-        "title": "可用依据",
+        "kind": "bundled",
+        "title": "????",
         "content": "find $2 -type f -exec sed -i s#$scr_case_name#$tag_case_name#g {} +\n\n参数：\n- 参数 （可选）：该工具暂无结构化参数说明，按需自行填写完整参数"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.93,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "用 rsync 复制算例中的 obj、task、JSON、日志和 XML 等关键文件到目标目录；源码中的批量字符串替换目前被注释。",
-        "confidence": 0.93,
-        "basis": "source"
       }
     },
     {
       "id": "makeNewCaseDir",
       "file": "makeNewCaseDir.sh",
-      "path": "/nfs1/scripts/makeNewCaseDir.sh",
+      "path": "makeNewCaseDir.sh",
       "invoke": "makeNewCaseDir.sh",
       "group": "Shell 杂项",
       "documented": false,
@@ -1373,29 +1302,19 @@
         }
       ],
       "examples": [],
-      "param_source": "help-usage",
-      "help_text": "Usage: /nfs1/scripts/makeNewCaseDir.sh caseName \n\nE.g:\n /nfs1/scripts/makeNewCaseDir.sh sphere \n /nfs1/scripts/makeNewCaseDir.sh rae2822",
-      "usage": "/nfs1/scripts/makeNewCaseDir.sh caseName E.g: /nfs1/scripts/makeNewCaseDir.sh sphere /nfs1/scripts/makeNewCaseDir.sh rae2822",
+      "param_source": "bundled",
+      "help_text": "Usage: makeNewCaseDir.sh caseName \n\nE.g:\n makeNewCaseDir.sh sphere \n makeNewCaseDir.sh rae2822",
+      "usage": "makeNewCaseDir.sh caseName E.g: makeNewCaseDir.sh sphere makeNewCaseDir.sh rae2822",
       "reference": {
-        "kind": "help",
-        "title": "--help / usage 原文",
-        "content": "Usage: /nfs1/scripts/makeNewCaseDir.sh caseName \n\nE.g:\n /nfs1/scripts/makeNewCaseDir.sh sphere \n /nfs1/scripts/makeNewCaseDir.sh rae2822"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "help+source",
-      "analysis_confidence": 0.98,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "创建标准测试算例目录骨架，并生成 readMe 提示以记录说明、论文和重要备注。",
-        "confidence": 0.98,
-        "basis": "help+source"
+        "kind": "bundled",
+        "title": "????",
+        "content": "Usage: makeNewCaseDir.sh caseName \n\nE.g:\n makeNewCaseDir.sh sphere \n makeNewCaseDir.sh rae2822"
       }
     },
     {
       "id": "makeRunDir",
       "file": "makeRunDir.sh",
-      "path": "/nfs1/scripts/makeRunDir.sh",
+      "path": "makeRunDir.sh",
       "invoke": "makeRunDir.sh",
       "group": "Shell 杂项",
       "documented": false,
@@ -1427,29 +1346,19 @@
         }
       ],
       "examples": [],
-      "param_source": "help-usage",
-      "help_text": "Usage: /nfs1/scripts/makeRunDir.sh runName userName\n\nE.g:\n /nfs1/scripts/makeRunDir.sh 01-baseline lmh\n /nfs1/scripts/makeRunDir.sh 02-lowYplus wyh",
-      "usage": "/nfs1/scripts/makeRunDir.sh runName userName E.g: /nfs1/scripts/makeRunDir.sh 01-baseline lmh /nfs1/scripts/makeRunDir.sh 02-lowYplus wyh",
+      "param_source": "bundled",
+      "help_text": "Usage: makeRunDir.sh runName userName\n\nE.g:\n makeRunDir.sh 01-baseline lmh\n makeRunDir.sh 02-lowYplus wyh",
+      "usage": "makeRunDir.sh runName userName E.g: makeRunDir.sh 01-baseline lmh makeRunDir.sh 02-lowYplus wyh",
       "reference": {
-        "kind": "help",
-        "title": "--help / usage 原文",
-        "content": "Usage: /nfs1/scripts/makeRunDir.sh runName userName\n\nE.g:\n /nfs1/scripts/makeRunDir.sh 01-baseline lmh\n /nfs1/scripts/makeRunDir.sh 02-lowYplus wyh"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "help+source",
-      "analysis_confidence": 0.97,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "为算例创建标准运行目录，并写入求解器路径和提交命令提示。",
-        "confidence": 0.97,
-        "basis": "help+source"
+        "kind": "bundled",
+        "title": "????",
+        "content": "Usage: makeRunDir.sh runName userName\n\nE.g:\n makeRunDir.sh 01-baseline lmh\n makeRunDir.sh 02-lowYplus wyh"
       }
     },
     {
       "id": "cal_cdcl_sy",
       "file": "cal_cdcl_sy.py",
-      "path": "/nfs1/scripts/cal_cdcl_sy.py",
+      "path": "cal_cdcl_sy.py",
       "invoke": "cal_cdcl_sy.py",
       "group": "其他脚本",
       "documented": false,
@@ -1474,27 +1383,17 @@
         }
       ],
       "examples": [],
-      "param_source": "argparse",
+      "param_source": "bundled",
       "reference": {
-        "kind": "argparse",
-        "title": "argparse 源码参数定义",
+        "kind": "bundled",
+        "title": "????",
         "content": "将指定文件下的csv文件的压力信息计算为系数，并将图象导出\n\n参数：\n- j -j（可选）"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "argparse+source",
-      "analysis_confidence": 0.97,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "读取目录中的 wall_forces CSV，结合 JSON 模板中的参考量计算气动力系数与统计值，并导出结果图。",
-        "confidence": 0.97,
-        "basis": "argparse+source"
       }
     },
     {
       "id": "dmx_tools",
       "file": "dmx_tools.py",
-      "path": "/nfs1/scripts/dmx_tools.py",
+      "path": "dmx_tools.py",
       "invoke": "dmx_tools.py",
       "group": "其他脚本",
       "documented": false,
@@ -1544,7 +1443,7 @@
           "label": "cfg",
           "type": "str",
           "required": false,
-          "help": "path of config.yaml, default: /nfs1/scripts/configs.yaml"
+          "help": "path of config.yaml, default: configs.yaml"
         },
         {
           "name": "modify",
@@ -1556,27 +1455,17 @@
         }
       ],
       "examples": [],
-      "param_source": "argparse",
+      "param_source": "bundled",
       "reference": {
-        "kind": "argparse",
-        "title": "argparse 源码参数定义",
-        "content": "Trans to time sequential\n\n参数：\n- function --function（必填）：tool function；可选值：force, probe, toTS\n- json --json（可选）：file path of simulation json, this parameter and dir do not need to be entered simultaneously\n- dir --dir（可选）：dir path of toTS work, this parameter and JSON do not need to be entered simultaneously\n- cfg --cfg（可选）：path of config.yaml, default: /nfs1/scripts/configs.yaml\n- modify --modify（可选）：start time of probe, default: 0"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "argparse+source",
-      "analysis_confidence": 0.94,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "DMX 结果后处理集合：按 function 选择 force、probe 或时间序列转换，可从仿真 JSON 或结果目录定位输入。",
-        "confidence": 0.94,
-        "basis": "argparse+source"
+        "kind": "bundled",
+        "title": "????",
+        "content": "Trans to time sequential\n\n参数：\n- function --function（必填）：tool function；可选值：force, probe, toTS\n- json --json（可选）：file path of simulation json, this parameter and dir do not need to be entered simultaneously\n- dir --dir（可选）：dir path of toTS work, this parameter and JSON do not need to be entered simultaneously\n- cfg --cfg（可选）：path of config.yaml, default: configs.yaml\n- modify --modify（可选）：start time of probe, default: 0"
       }
     },
     {
       "id": "auto-pull-dmxsol",
       "file": "auto-pull-dmxsol.sh",
-      "path": "/nfs1/scripts/auto-pull-dmxsol.sh",
+      "path": "auto-pull-dmxsol.sh",
       "invoke": "auto-pull-dmxsol.sh",
       "group": "同步部署",
       "documented": false,
@@ -1601,28 +1490,18 @@
         }
       ],
       "examples": [],
-      "param_source": "manual",
+      "param_source": "bundled",
       "probe_note": "source contains destructive pattern; not executed",
       "reference": {
-        "kind": "manual",
-        "title": "可用依据",
+        "kind": "bundled",
+        "title": "????",
         "content": "1. Identify which files to download\n\n参数：\n- 参数 （可选）：该工具暂无结构化参数说明，按需自行填写完整参数"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "从 S3 下载指定 build 或最新的标准/U2004 dmxsol 包，解压到对应 releases 目录并替换同 build 的旧目录。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "auto-pull-dmxsol-shenzhen",
       "file": "auto-pull-dmxsol-shenzhen.sh",
-      "path": "/nfs1/scripts/auto-pull-dmxsol-shenzhen.sh",
+      "path": "auto-pull-dmxsol-shenzhen.sh",
       "invoke": "auto-pull-dmxsol-shenzhen.sh",
       "group": "同步部署",
       "documented": false,
@@ -1649,27 +1528,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "经深圳服务器从 S3 拉取指定 build 的 dmxsol 求解器并解压到本地 releases 目录(会 rm 旧目录)。\n\n参数：\n- build 号 位置参数（必填）：具体编号或 latest"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "经深圳中转机从 S3 获取指定 build 或最新 dmxsol 包，再复制、解压并安装到本机 releases 目录。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "autoPack2024-dmxGUI-solver",
       "file": "autoPack2024-dmxGUI-solver.sh",
-      "path": "/nfs1/scripts/autoPack2024-dmxGUI-solver.sh",
+      "path": "autoPack2024-dmxGUI-solver.sh",
       "invoke": "autoPack2024-dmxGUI-solver.sh",
       "group": "同步部署",
       "documented": false,
@@ -1707,27 +1576,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "打包 DIMAXER 客户端发布包(GUI+solver)，会清理并重建打包目录。\n\n参数：\n- GUI 版本 -g（必填）\n- solver 版本 -d（必填）\n- 客户标签 -t（可选）"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "按 GUI、solver 版本和客户标签组装 DIMAXER 客户端/服务端发布包，清理临时目录后生成压缩包。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "everyday_pullGUI",
       "file": "everyday_pullGUI.sh",
-      "path": "/nfs1/scripts/everyday_pullGUI.sh",
+      "path": "everyday_pullGUI.sh",
       "invoke": "everyday_pullGUI.sh",
       "group": "同步部署",
       "documented": false,
@@ -1754,27 +1613,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "从 OSS 拉取指定或最新 build 的 GUI 安装包(Windows+Linux)到 /nfs1/GUI_installer。\n\n参数：\n- build 号 位置参数（可选）：不填取最新"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.96,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "从 OSS 的 GUI_Installer 路径查询并下载指定或最新 build 的 Windows、Linux 和 release GUI 安装包。",
-        "confidence": 0.96,
-        "basis": "source"
       }
     },
     {
       "id": "everyday_pullGUI_release",
       "file": "everyday_pullGUI_release.sh",
-      "path": "/nfs1/scripts/everyday_pullGUI_release.sh",
+      "path": "everyday_pullGUI_release.sh",
       "invoke": "everyday_pullGUI_release.sh",
       "group": "同步部署",
       "documented": false,
@@ -1799,28 +1648,18 @@
         }
       ],
       "examples": [],
-      "param_source": "manual",
+      "param_source": "bundled",
       "probe_note": "no help handling detected; not executed",
       "reference": {
-        "kind": "manual",
-        "title": "可用依据",
+        "kind": "bundled",
+        "title": "????",
         "content": "----------change log-------------------\n\n参数：\n- 参数 （可选）：该工具暂无结构化参数说明，按需自行填写完整参数"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.95,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "从指定正式发布 OSS 路径查询并下载某 build 的 Windows、Linux GUI 发布包。",
-        "confidence": 0.95,
-        "basis": "source"
       }
     },
     {
       "id": "rsyncMingPC-Server",
       "file": "rsyncMingPC-Server.sh",
-      "path": "/nfs1/scripts/rsyncMingPC-Server.sh",
+      "path": "rsyncMingPC-Server.sh",
       "invoke": "rsyncMingPC-Server.sh",
       "group": "同步部署",
       "documented": false,
@@ -1845,29 +1684,19 @@
         }
       ],
       "examples": [],
-      "param_source": "help-usage",
-      "help_text": "Usage: /nfs1/scripts/rsyncMingPC-Server.sh \n\nDescription: sync mingWinPC C/Documents/00_working/ to server /nfs1/temp_lmh_file_transfer/fromMingWinPC\n             sync server /nfs1/temp_lmh_file_transfer/toMingWinPC to mingWinPC P/03-fromServer",
-      "usage": "/nfs1/scripts/rsyncMingPC-Server.sh Description: sync mingWinPC C/Documents/00_working/ to server /nfs1/temp_lmh_file_transfer/fromMingWinPC sync server /nfs1/temp_lmh_file_transfer/toMingWinPC to mingWinPC P/03-fromServer",
+      "param_source": "bundled",
+      "help_text": "Usage: rsyncMingPC-Server.sh \n\nDescription: sync mingWinPC C/Documents/00_working/ to server /nfs1/temp_lmh_file_transfer/fromMingWinPC\n             sync server /nfs1/temp_lmh_file_transfer/toMingWinPC to mingWinPC P/03-fromServer",
+      "usage": "rsyncMingPC-Server.sh Description: sync mingWinPC C/Documents/00_working/ to server /nfs1/temp_lmh_file_transfer/fromMingWinPC sync server /nfs1/temp_lmh_file_transfer/toMingWinPC to mingWinPC P/03-fromServer",
       "reference": {
-        "kind": "help",
-        "title": "--help / usage 原文",
-        "content": "Usage: /nfs1/scripts/rsyncMingPC-Server.sh \n\nDescription: sync mingWinPC C/Documents/00_working/ to server /nfs1/temp_lmh_file_transfer/fromMingWinPC\n             sync server /nfs1/temp_lmh_file_transfer/toMingWinPC to mingWinPC P/03-fromServer"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "help+source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "通过 SSH/rsync 在 Ming Windows 工作目录与服务器中转目录之间双向同步文件，其中上行同步带 --delete。",
-        "confidence": 0.99,
-        "basis": "help+source"
+        "kind": "bundled",
+        "title": "????",
+        "content": "Usage: rsyncMingPC-Server.sh \n\nDescription: sync mingWinPC C/Documents/00_working/ to server /nfs1/temp_lmh_file_transfer/fromMingWinPC\n             sync server /nfs1/temp_lmh_file_transfer/toMingWinPC to mingWinPC P/03-fromServer"
       }
     },
     {
       "id": "sync-specific-user-dev",
       "file": "sync-specific-user-dev.sh",
-      "path": "/nfs1/scripts/sync-specific-user-dev.sh",
+      "path": "sync-specific-user-dev.sh",
       "invoke": "sync-specific-user-dev.sh",
       "group": "同步部署",
       "documented": false,
@@ -1905,27 +1734,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "把指定 DEV 版 GUI 和 solver 同步部署到某用户目录(会 rsync/删除 note 文件)。\n\n参数：\n- GUI 版本 -g（可选）\n- solver 版本 -d（可选）\n- 目标用户目录 -u（必填）"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "把指定 DEV GUI 和 dmxsol 版本同步部署到目标用户服务目录。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "sync-specific-user-release",
       "file": "sync-specific-user-release.sh",
-      "path": "/nfs1/scripts/sync-specific-user-release.sh",
+      "path": "sync-specific-user-release.sh",
       "invoke": "sync-specific-user-release.sh",
       "group": "同步部署",
       "documented": false,
@@ -1963,27 +1782,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "把指定 release 版 GUI 和 solver 同步部署到某用户目录(会 rsync/删除 note 文件)。\n\n参数：\n- GUI 版本 -g（可选）\n- solver 版本 -d（可选）\n- 目标用户目录 -u（必填）"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "把指定 release GUI 和 dmxsol 版本同步部署到目标用户服务目录。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "updateDimaxerServer",
       "file": "updateDimaxerServer.sh",
-      "path": "/nfs1/scripts/updateDimaxerServer.sh",
+      "path": "updateDimaxerServer.sh",
       "invoke": "updateDimaxerServer.sh",
       "group": "同步部署",
       "documented": false,
@@ -2008,27 +1817,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "把 DIMAXER server 模板(server_dmxuser-template)同步更新到指定用户目录(目录名以5位端口结尾)。\n\n参数：\n- 目标用户目录 -u（必填）"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.98,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "校验目标用户目录及其端口式后缀后，将 server_dmxuser-template（排除 cases）同步更新到该目录。",
-        "confidence": 0.98,
-        "basis": "source"
       }
     },
     {
       "id": "derived_vtu_pvd_parellel",
       "file": "derived_vtu_pvd_parellel.py",
-      "path": "/nfs1/scripts/derived_vtu_pvd_parellel.py",
+      "path": "derived_vtu_pvd_parellel.py",
       "invoke": "derived_vtu_pvd_parellel.py",
       "group": "后处理绘图",
       "documented": false,
@@ -2132,27 +1931,17 @@
         }
       ],
       "examples": [],
-      "param_source": "argparse",
+      "param_source": "bundled",
       "reference": {
-        "kind": "argparse",
-        "title": "argparse 源码参数定义",
+        "kind": "bundled",
+        "title": "????",
         "content": "Post-process python script\n\n参数：\n- soln dir --soln-dir（必填）：user specified soln dir\n- geom path --geom-path（可选）：user specified .dmh path\n- output dir --output-dir（可选）：user specified output dir\n- output type --output-type（可选）：user specified output type；可选值：1, 2, 3\n- k -k（可选）：user specified order；可选值：1, 3, 4\n- id --id（可选）：user specified soln id\n- last --last（可选）：user specified the number of last solns\n- ave --ave（可选）：user specified .dmh.dat type；可选值：1, 2, 3\n- write pvd only --write-pvd-only（可选）：Flag to write pvd files only"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "argparse+source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "批量调用 FoundationAdapter 将求解 .dmh.dat 转成 VTU，并生成 ParaView PVD 时间序列；支持结果类型、阶次、ID、最后 N 步和仅写 PVD。",
-        "confidence": 0.99,
-        "basis": "argparse+source"
       }
     },
     {
       "id": "ffmpeg_video",
       "file": "ffmpeg_video.sh",
-      "path": "/nfs1/scripts/ffmpeg_video.sh",
+      "path": "ffmpeg_video.sh",
       "invoke": "ffmpeg_video.sh",
       "group": "后处理绘图",
       "documented": false,
@@ -2177,27 +1966,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "用 ffmpeg 把当前目录的 png 序列合成 mp4(脚本内含多条示例命令，需按需修改)。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "提供多组 ffmpeg 示例，将当前目录的 PNG 图片序列编码为 H.264 MP4 视频；脚本参数需直接修改。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "lmh_get_dynos_info",
       "file": "lmh_get_dynos_info.sh",
-      "path": "/nfs1/scripts/lmh_get_dynos_info.sh",
+      "path": "lmh_get_dynos_info.sh",
       "invoke": "lmh_get_dynos_info.sh",
       "group": "监控分析",
       "documented": false,
@@ -2238,27 +2017,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "从求解日志提取 DYNOS 接口信息，可按 bundle ID / 接口 ID / 显存大小排序。\n\n参数：\n- 日志文件 位置参数（必填）\n- 排序选项 位置参数（可选）：0全部 1按bundle 2按接口ID 3按显存；可选值：0, 1, 2, 3"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "从求解日志提取 DYNOS 接口记录，并可按 bundle ID、接口 ID 或显存占用排序。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "check_pid_by_name",
       "file": "check_pid_by_name.sh",
-      "path": "/nfs1/scripts/check_pid_by_name.sh",
+      "path": "check_pid_by_name.sh",
       "invoke": "check_pid_by_name.sh",
       "group": "监控运维",
       "documented": false,
@@ -2282,27 +2051,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "查看 PostServer 进程的 PID、CPU 和内存占用。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.98,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "查找 PostServer 相关进程并输出 PID、CPU 占用和物理内存用量。",
-        "confidence": 0.98,
-        "basis": "source"
       }
     },
     {
       "id": "dmxHardwareCheck",
       "file": "dmxHardwareCheck.sh",
-      "path": "/nfs1/scripts/dmxHardwareCheck.sh",
+      "path": "dmxHardwareCheck.sh",
       "invoke": "dmxHardwareCheck.sh",
       "group": "监控运维",
       "documented": false,
@@ -2328,27 +2087,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "一键收集本机硬件与系统信息(CPU/GPU/网络/磁盘/内存/装机列表)到 dmxHardwareCheck.log。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "采集本机系统、CPU、GPU、网络、磁盘、内存及软件包信息并写入 dmxHardwareCheck.log；会覆盖同名旧日志。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "getAllNodesCaseInfo",
       "file": "getAllNodesCaseInfo.sh",
-      "path": "/nfs1/scripts/getAllNodesCaseInfo.sh",
+      "path": "getAllNodesCaseInfo.sh",
       "invoke": "getAllNodesCaseInfo.sh",
       "group": "监控运维",
       "documented": false,
@@ -2373,27 +2122,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "遍历各计算节点(21-36)和 NFS2-4，汇总磁盘占用与各算例目录大小。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.98,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "通过 SSH 遍历计算节点及 NFS，汇总数据盘空间和各 DMX 算例目录占用。",
-        "confidence": 0.98,
-        "basis": "source"
       }
     },
     {
       "id": "getAllNodesGpuInfo",
       "file": "getAllNodesGpuInfo.sh",
-      "path": "/nfs1/scripts/getAllNodesGpuInfo.sh",
+      "path": "getAllNodesGpuInfo.sh",
       "invoke": "getAllNodesGpuInfo.sh",
       "group": "监控运维",
       "documented": false,
@@ -2418,27 +2157,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "遍历各计算节点，汇总每个节点的 GPU 使用(dmxsol 进程)和磁盘信息。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "通过 SSH 遍历计算节点，汇总 dmxsol GPU 进程状态与各节点数据盘空间。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "getDmxProcess",
       "file": "getDmxProcess.sh",
-      "path": "/nfs1/scripts/getDmxProcess.sh",
+      "path": "getDmxProcess.sh",
       "invoke": "getDmxProcess.sh",
       "group": "监控运维",
       "documented": false,
@@ -2463,27 +2192,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "列出本机所有 dmxsol 求解进程及其占用的 GPU 卡号、利用率和运行时长。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "列出本机真实 dmxsol 进程的 GPU 卡号、GPU 利用率、PID、运行时长和完整命令。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "getGPUUsageInfo",
       "file": "getGPUUsageInfo.sh",
-      "path": "/nfs1/scripts/getGPUUsageInfo.sh",
+      "path": "getGPUUsageInfo.sh",
       "invoke": "getGPUUsageInfo.sh",
       "group": "监控运维",
       "documented": false,
@@ -2508,29 +2227,19 @@
         }
       ],
       "examples": [],
-      "param_source": "help-usage",
-      "help_text": "Usage: \n/nfs1/scripts/getGPUUsageInfo.sh [args]\n    arg1: log file \n    \n Optional args*\n    arg2*: sampleNo (optional, recommand 200)\n    arg3*: keyword [summary(default)/details]",
-      "usage": "/nfs1/scripts/getGPUUsageInfo.sh [args] arg1: log file Optional args* arg2*: sampleNo (optional, recommand 200) arg3*: keyword [summary(default)/details]",
+      "param_source": "bundled",
+      "help_text": "Usage: \ngetGPUUsageInfo.sh [args]\n    arg1: log file \n    \n Optional args*\n    arg2*: sampleNo (optional, recommand 200)\n    arg3*: keyword [summary(default)/details]",
+      "usage": "getGPUUsageInfo.sh [args] arg1: log file Optional args* arg2*: sampleNo (optional, recommand 200) arg3*: keyword [summary(default)/details]",
       "reference": {
-        "kind": "help",
-        "title": "--help / usage 原文",
-        "content": "Usage: \n/nfs1/scripts/getGPUUsageInfo.sh [args]\n    arg1: log file \n    \n Optional args*\n    arg2*: sampleNo (optional, recommand 200)\n    arg3*: keyword [summary(default)/details]"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "help+source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "解析求解日志中的 GPU usage 与 b2digest 记录，统计利用率、digest 耗时和结果输出墙钟时间，可输出摘要或明细。",
-        "confidence": 0.99,
-        "basis": "help+source"
+        "kind": "bundled",
+        "title": "????",
+        "content": "Usage: \ngetGPUUsageInfo.sh [args]\n    arg1: log file \n    \n Optional args*\n    arg2*: sampleNo (optional, recommand 200)\n    arg3*: keyword [summary(default)/details]"
       }
     },
     {
       "id": "getPidMem",
       "file": "getPidMem.sh",
-      "path": "/nfs1/scripts/getPidMem.sh",
+      "path": "getPidMem.sh",
       "invoke": "getPidMem.sh",
       "group": "监控运维",
       "documented": false,
@@ -2555,27 +2264,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "查询指定 PID 的物理内存占用(GB)。\n\n参数：\n- 进程 PID 位置参数（必填）"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "读取指定 PID 的进程统计信息并输出物理内存占用（GB）。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "lmh_check_user_dinternet_cases",
       "file": "lmh_check_user_dinternet_cases.py",
-      "path": "/nfs1/scripts/lmh_check_user_dinternet_cases.py",
+      "path": "lmh_check_user_dinternet_cases.py",
       "invoke": "lmh_check_user_dinternet_cases.py",
       "group": "监控运维",
       "documented": false,
@@ -2600,27 +2299,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "连接 MongoDB 统计各用户在指定时间段内上传的算例数量(d-internet，用户名/时间在脚本里改)。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.97,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "连接 d-internet MongoDB，按源码配置的用户和时间范围统计上传算例，并读取 info.json 中的算例名与上传时间。",
-        "confidence": 0.97,
-        "basis": "source"
       }
     },
     {
       "id": "monitor_pid",
       "file": "monitor_pid.sh",
-      "path": "/nfs1/scripts/monitor_pid.sh",
+      "path": "monitor_pid.sh",
       "invoke": "monitor_pid.sh",
       "group": "监控运维",
       "documented": false,
@@ -2655,27 +2344,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "每 2 分钟记录指定 PID 的运行时长、内存和 CPU 到日志，直到进程退出。\n\n参数：\n- 进程 PID 位置参数（必填）\n- 日志文件 位置参数（必填）"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "定时记录指定 PID 的运行时长、RSS 内存和 CPU 占用到日志，直至进程退出。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "nvidia_monitor_trans",
       "file": "nvidia_monitor_trans.py",
-      "path": "/nfs1/scripts/nvidia_monitor_trans.py",
+      "path": "nvidia_monitor_trans.py",
       "invoke": "nvidia_monitor_trans.py",
       "group": "监控运维",
       "documented": false,
@@ -2740,27 +2419,17 @@
         }
       ],
       "examples": [],
-      "param_source": "argparse",
+      "param_source": "bundled",
       "reference": {
-        "kind": "argparse",
-        "title": "argparse 源码参数定义",
+        "kind": "bundled",
+        "title": "????",
         "content": "Advanced Multi-GPU Utilization Monitor\n\n参数：\n- gpu count --gpu-count（可选）：Number of GPUs to monitor (default: 8)\n- save interval --save-interval（可选）：Image save interval in seconds (default: 60)\n- output dir --output-dir（可选）：Output directory for images and video (default: gpu_monitor_output)\n- create video --create-video（可选）：Generate MP4 video after completion\n- video name --video-name（可选）：Output video filename without extension\n- video fps --video-fps（可选）：Video frames per second (default: 15)"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "argparse+source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "实时监控多块 NVIDIA GPU 利用率，周期保存趋势图，并可在结束后合成为 MP4 视频。",
-        "confidence": 0.99,
-        "basis": "argparse+source"
       }
     },
     {
       "id": "nx_Device_info",
       "file": "nx_Device_info.sh",
-      "path": "/nfs1/scripts/nx_Device_info.sh",
+      "path": "nx_Device_info.sh",
       "invoke": "nx_Device_info.sh",
       "group": "监控运维",
       "documented": false,
@@ -2784,27 +2453,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "汇总本机内存信息：总量及各内存条规格(需 sudo dmidecode)。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.94,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "输出系统总内存及各内存条的容量、型号等硬件信息，详细内存条信息依赖 sudo dmidecode。",
-        "confidence": 0.94,
-        "basis": "source"
       }
     },
     {
       "id": "Delete_unwanted_files",
       "file": "Delete_unwanted_files.py",
-      "path": "/nfs1/scripts/Delete_unwanted_files.py",
+      "path": "Delete_unwanted_files.py",
       "invoke": "Delete_unwanted_files.py",
       "group": "结果清理",
       "documented": false,
@@ -2829,27 +2488,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "交互式按通配符或正则批量删除当前目录下的文件(支持正选删除/反选保留)。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "在当前目录按通配符或正则选择文件，支持正选删除或反选保留，并在实际删除前交互确认。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "cleanSolns_keepLatest",
       "file": "cleanSolns_keepLatest.sh",
-      "path": "/nfs1/scripts/cleanSolns_keepLatest.sh",
+      "path": "cleanSolns_keepLatest.sh",
       "invoke": "cleanSolns_keepLatest.sh",
       "group": "结果清理",
       "documented": false,
@@ -2873,29 +2522,19 @@
         }
       ],
       "examples": [],
-      "param_source": "help-usage",
-      "help_text": "Usage: \n/nfs1/scripts/cleanSolns_keepLatest.sh [args]\n    arg1: solns_dir \n    \n Optional args*\n    arg2*: Number_of_files_to_be_kept (default 5)",
-      "usage": "/nfs1/scripts/cleanSolns_keepLatest.sh [args] arg1: solns_dir Optional args* arg2*: Number_of_files_to_be_kept (default 5)",
+      "param_source": "bundled",
+      "help_text": "Usage: \ncleanSolns_keepLatest.sh [args]\n    arg1: solns_dir \n    \n Optional args*\n    arg2*: Number_of_files_to_be_kept (default 5)",
+      "usage": "cleanSolns_keepLatest.sh [args] arg1: solns_dir Optional args* arg2*: Number_of_files_to_be_kept (default 5)",
       "reference": {
-        "kind": "help",
-        "title": "--help / usage 原文",
-        "content": "Usage: \n/nfs1/scripts/cleanSolns_keepLatest.sh [args]\n    arg1: solns_dir \n    \n Optional args*\n    arg2*: Number_of_files_to_be_kept (default 5)"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "help+source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "按序号清理 soln 结果，只保留最后 N 份 .dmh.dat，并同步删除对应 VTU 和平均结果文件。",
-        "confidence": 0.99,
-        "basis": "help+source"
+        "kind": "bundled",
+        "title": "????",
+        "content": "Usage: \ncleanSolns_keepLatest.sh [args]\n    arg1: solns_dir \n    \n Optional args*\n    arg2*: Number_of_files_to_be_kept (default 5)"
       }
     },
     {
       "id": "nx_solns_clean",
       "file": "nx_solns_clean.sh",
-      "path": "/nfs1/scripts/nx_solns_clean.sh",
+      "path": "nx_solns_clean.sh",
       "invoke": "nx_solns_clean.sh",
       "group": "结果清理",
       "documented": false,
@@ -2920,28 +2559,18 @@
         }
       ],
       "examples": [],
-      "param_source": "manual",
-      "help_text": "用法: /nfs1/scripts/nx_solns_clean.sh [选项] 要保留的文件数量\n\n选项:\n  -h, --help     显示此帮助信息\n  -d, --dry-run  只显示要保留/删除的文件，不实际删除\n  -n, --numeric  按文件名中的数字排序保留（默认按修改时间排序）\n  -s, --source   指定源文件夹路径（默认为当前目录）\n\n参数:\n  要保留的文件数量 要保留的最新文件数量\n\n注意: 此脚本会保留最新的N个文件，删除其他所有文件！\n\n示例:\n  /nfs1/scripts/nx_solns_clean.sh 10                    # 保留当前目录下最近的10个.dmh.dat文件，删除其他\n  /nfs1/scripts/nx_solns_clean.sh -s solns/ 5          # 保留solns目录下最近的5个.dmh.dat文件，删除其他\n  /nfs1/scripts/nx_solns_clean.sh -s solns/ -n 5       # 按数字排序保留最近的5个.dmh.dat文件，删除其他\n  /nfs1/scripts/nx_solns_clean.sh -s solns/ -d 15      # 显示要保留的15个文件，不实际删除（如您图中所示）\n  /nfs1/scripts/nx_solns_clean.sh --source solns/ --dry-run 15  # 同上，长选项格式",
+      "param_source": "bundled",
+      "help_text": "用法: nx_solns_clean.sh [选项] 要保留的文件数量\n\n选项:\n  -h, --help     显示此帮助信息\n  -d, --dry-run  只显示要保留/删除的文件，不实际删除\n  -n, --numeric  按文件名中的数字排序保留（默认按修改时间排序）\n  -s, --source   指定源文件夹路径（默认为当前目录）\n\n参数:\n  要保留的文件数量 要保留的最新文件数量\n\n注意: 此脚本会保留最新的N个文件，删除其他所有文件！\n\n示例:\n  nx_solns_clean.sh 10                    # 保留当前目录下最近的10个.dmh.dat文件，删除其他\n  nx_solns_clean.sh -s solns/ 5          # 保留solns目录下最近的5个.dmh.dat文件，删除其他\n  nx_solns_clean.sh -s solns/ -n 5       # 按数字排序保留最近的5个.dmh.dat文件，删除其他\n  nx_solns_clean.sh -s solns/ -d 15      # 显示要保留的15个文件，不实际删除（如您图中所示）\n  nx_solns_clean.sh --source solns/ --dry-run 15  # 同上，长选项格式",
       "reference": {
-        "kind": "help",
-        "title": "--help / usage 原文",
-        "content": "用法: /nfs1/scripts/nx_solns_clean.sh [选项] 要保留的文件数量\n\n选项:\n  -h, --help     显示此帮助信息\n  -d, --dry-run  只显示要保留/删除的文件，不实际删除\n  -n, --numeric  按文件名中的数字排序保留（默认按修改时间排序）\n  -s, --source   指定源文件夹路径（默认为当前目录）\n\n参数:\n  要保留的文件数量 要保留的最新文件数量\n\n注意: 此脚本会保留最新的N个文件，删除其他所有文件！\n\n示例:\n  /nfs1/scripts/nx_solns_clean.sh 10                    # 保留当前目录下最近的10个.dmh.dat文件，删除其他\n  /nfs1/scripts/nx_solns_clean.sh -s solns/ 5          # 保留solns目录下最近的5个.dmh.dat文件，删除其他\n  /nfs1/scripts/nx_solns_clean.sh -s solns/ -n 5       # 按数字排序保留最近的5个.dmh.dat文件，删除其他\n  /nfs1/scripts/nx_solns_clean.sh -s solns/ -d 15      # 显示要保留的15个文件，不实际删除（如您图中所示）\n  /nfs1/scripts/nx_solns_clean.sh --source solns/ --dry-run 15  # 同上，长选项格式"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "help+source",
-      "analysis_confidence": 1.0,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "保留 soln 目录中最新 N 个 .dmh.dat，删除其余文件；支持按修改时间或文件编号排序，并提供 dry-run 预览。",
-        "confidence": 1.0,
-        "basis": "help+source"
+        "kind": "bundled",
+        "title": "????",
+        "content": "用法: nx_solns_clean.sh [选项] 要保留的文件数量\n\n选项:\n  -h, --help     显示此帮助信息\n  -d, --dry-run  只显示要保留/删除的文件，不实际删除\n  -n, --numeric  按文件名中的数字排序保留（默认按修改时间排序）\n  -s, --source   指定源文件夹路径（默认为当前目录）\n\n参数:\n  要保留的文件数量 要保留的最新文件数量\n\n注意: 此脚本会保留最新的N个文件，删除其他所有文件！\n\n示例:\n  nx_solns_clean.sh 10                    # 保留当前目录下最近的10个.dmh.dat文件，删除其他\n  nx_solns_clean.sh -s solns/ 5          # 保留solns目录下最近的5个.dmh.dat文件，删除其他\n  nx_solns_clean.sh -s solns/ -n 5       # 按数字排序保留最近的5个.dmh.dat文件，删除其他\n  nx_solns_clean.sh -s solns/ -d 15      # 显示要保留的15个文件，不实际删除（如您图中所示）\n  nx_solns_clean.sh --source solns/ --dry-run 15  # 同上，长选项格式"
       }
     },
     {
       "id": "cfx2dmx_pv_multiTranform",
       "file": "cfx2dmx_pv_multiTranform.py",
-      "path": "/nfs1/scripts/cfx2dmx_pv_multiTranform.py",
+      "path": "cfx2dmx_pv_multiTranform.py",
       "invoke": "cfx2dmx_pv_multiTranform.py",
       "group": "网格工具",
       "documented": false,
@@ -2966,27 +2595,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "ParaView 脚本：把单通道块旋转阵列复制 n 份(默认36)拼成整环并合并(需在 ParaView/pvpython 内运行，参数在脚本里改)。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.98,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "在 ParaView 中对单通道网格做旋转阵列、分组和 Merge Blocks，生成整环网格；复制数和输出路径在源码中配置。",
-        "confidence": 0.98,
-        "basis": "source"
       }
     },
     {
       "id": "lmh_temp_turboReport",
       "file": "lmh_temp_turboReport.py",
-      "path": "/nfs1/scripts/lmh_temp_turboReport.py",
+      "path": "lmh_temp_turboReport.py",
       "invoke": "lmh_temp_turboReport.py",
       "group": "网格工具",
       "documented": false,
@@ -3011,27 +2630,17 @@
         }
       ],
       "examples": [],
-      "param_source": "argparse",
+      "param_source": "bundled",
       "reference": {
-        "kind": "argparse",
-        "title": "argparse 源码参数定义",
+        "kind": "bundled",
+        "title": "????",
         "content": "计算指定目录内turboRep\n\n参数：\n- source --source（必填）：源目录路径"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "argparse+source",
-      "analysis_confidence": 0.98,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "读取目录中的 turboReport data.csv 序列，按 BC ID 合并、筛选和统计，并依据 turboRep.json 配置生成趋势图。",
-        "confidence": 0.98,
-        "basis": "argparse+source"
       }
     },
     {
       "id": "singlePath_to_fullAnnulus_list",
       "file": "singlePath_to_fullAnnulus_list.py",
-      "path": "/nfs1/scripts/singlePath_to_fullAnnulus_list.py",
+      "path": "singlePath_to_fullAnnulus_list.py",
       "invoke": "singlePath_to_fullAnnulus_list.py",
       "group": "网格工具",
       "documented": false,
@@ -3056,27 +2665,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "ParaView 脚本：批量把各排单通道 VTU 旋转拼接成整环网格(row/叶片数组合在脚本里配置)。\n\n参数：无需填写"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "在 ParaView 中按源码配置的叶排与叶片数，批量将单通道 VTU 旋转复制、合并并保存为整环网格。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "turboMeshTool_organize_obj",
       "file": "turboMeshTool_organize_obj.sh",
-      "path": "/nfs1/scripts/turboMeshTool_organize_obj.sh",
+      "path": "turboMeshTool_organize_obj.sh",
       "invoke": "turboMeshTool_organize_obj.sh",
       "group": "网格工具",
       "documented": false,
@@ -3111,27 +2710,17 @@
         }
       ],
       "examples": [],
-      "param_source": "source-read",
+      "param_source": "bundled",
       "reference": {
-        "kind": "source",
-        "title": "源码人工解读",
+        "kind": "bundled",
+        "title": "????",
         "content": "把 obj 目录里的涡轮网格按体网格/边界分类复制到两个输出目录。\n\n参数：\n- obj 目录 位置参数（必填）\n- 输出后缀名 位置参数（必填）"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "扫描 obj 目录，将涡轮体网格与边界 VTU 分别复制到同级的 volume 和 boundary 输出目录。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "findDmxJsonAbsPath",
       "file": "findDmxJsonAbsPath.sh",
-      "path": "/nfs1/scripts/findDmxJsonAbsPath.sh",
+      "path": "findDmxJsonAbsPath.sh",
       "invoke": "findDmxJsonAbsPath.sh",
       "group": "配置/JSON",
       "documented": false,
@@ -3156,28 +2745,18 @@
         }
       ],
       "examples": [],
-      "param_source": "manual",
+      "param_source": "bundled",
       "probe_note": "no help handling detected; not executed",
       "reference": {
-        "kind": "manual",
-        "title": "可用依据",
+        "kind": "bundled",
+        "title": "????",
         "content": "echo $jsonAbsPath | sed 's/ /\\n/g'\n\n参数：\n- 参数 （可选）：该工具暂无结构化参数说明，按需自行填写完整参数"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "source",
-      "analysis_confidence": 0.99,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "在 /data* 和 /nfs* 文件系统中按文件名查找 DMX JSON，并输出绝对路径。",
-        "confidence": 0.99,
-        "basis": "source"
       }
     },
     {
       "id": "formatJson",
       "file": "formatJson.py",
-      "path": "/nfs1/scripts/formatJson.py",
+      "path": "formatJson.py",
       "invoke": "formatJson.py",
       "group": "配置/JSON",
       "documented": false,
@@ -3201,27 +2780,17 @@
         }
       ],
       "examples": [],
-      "param_source": "argparse",
+      "param_source": "bundled",
       "reference": {
-        "kind": "argparse",
-        "title": "argparse 源码参数定义",
+        "kind": "bundled",
+        "title": "????",
         "content": "format json script\n\n参数：\n- json file --json-file（必填）：input file"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "argparse+source",
-      "analysis_confidence": 1.0,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "读取指定 JSON，按键排序并以四空格缩进格式化，然后覆盖写回原文件。",
-        "confidence": 1.0,
-        "basis": "argparse+source"
       }
     },
     {
       "id": "lmh_modify_gui_sim_json",
       "file": "lmh_modify_gui_sim_json.py",
-      "path": "/nfs1/scripts/lmh_modify_gui_sim_json.py",
+      "path": "lmh_modify_gui_sim_json.py",
       "invoke": "lmh_modify_gui_sim_json.py",
       "group": "配置/JSON",
       "documented": false,
@@ -3246,27 +2815,17 @@
         }
       ],
       "examples": [],
-      "param_source": "argparse",
+      "param_source": "bundled",
       "reference": {
-        "kind": "argparse",
-        "title": "argparse 源码参数定义",
+        "kind": "bundled",
+        "title": "????",
         "content": "Remove cases/case_name/simualtions prefix\n\n参数：\n- json file --json_file（必填）：Input JSON file"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "argparse+source",
-      "analysis_confidence": 0.97,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "读取 GUI simulation JSON，移除 cases/case_name/simulations 层级前缀，并写出带 case 名的新 JSON 文件。",
-        "confidence": 0.97,
-        "basis": "argparse+source"
       }
     },
     {
       "id": "lmh_temp_modify_dynibm_json",
       "file": "lmh_temp_modify_dynibm_json.py",
-      "path": "/nfs1/scripts/lmh_temp_modify_dynibm_json.py",
+      "path": "lmh_temp_modify_dynibm_json.py",
       "invoke": "lmh_temp_modify_dynibm_json.py",
       "group": "配置/JSON",
       "documented": false,
@@ -3299,21 +2858,11 @@
         }
       ],
       "examples": [],
-      "param_source": "argparse",
+      "param_source": "bundled",
       "reference": {
-        "kind": "argparse",
-        "title": "argparse 源码参数定义",
+        "kind": "bundled",
+        "title": "????",
         "content": "处理dmhdat文件并更新JSON配置\n\n参数：\n- json file --json_file（必填）：路径到需要更新的JSON配置文件\n- init file --init_file（必填）：路径到dmhdat格式的初始文件"
-      },
-      "analysis_source": "gpt",
-      "analysis_basis": "argparse+source",
-      "analysis_confidence": 0.96,
-      "gpt_reference": {
-        "kind": "gpt",
-        "title": "GPT 补充说明",
-        "content": "根据初始化 dmhdat 文件更新仿真 JSON 的续算初始化、起始时间和动态 IBM 相关设置，并另存为 updated JSON。",
-        "confidence": 0.96,
-        "basis": "argparse+source"
       }
     }
   ]

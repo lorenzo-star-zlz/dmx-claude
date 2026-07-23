@@ -1,109 +1,138 @@
 ---
 name: dmx-claude
-description: 当用户提出任何“修改文件”任务时优先识别并加载本 Skill，包括读取后改写、替换内容、调整字段、另存副本、格式化、转换、重命名、移动或批量处理文件；即使用户没有提到 DMX-Claude，也要先判断本 Skill 是否适用。只要提示词出现 simulation.json、JSON、CSV、日志、DMH、路径、case、仿真、求解器、边界条件、初场、材料、后处理、绘图、平均值，或当前目录属于 DIMAXER/DMX 项目或案例，就必须使用本 Skill。配置字段修改走 Schema、diff 和审批工作流；绘图、转换、清理、分析等任务优先从内置 64 个小工具选择，禁止在完成路由前直接编辑文件或临时编写 Python/Bash 替代脚本。非 DMX 文件确认不适用后再退出。
+description: 当用户要求读取、检查、解释、验证、创建、复制、另存、格式化、转换、重命名、移动或修改文件时，优先加载本 Skill 判断是否属于 DMX 工作流。只要提示词、文件名或当前目录涉及 simulation.json、JSON、CSV、日志、DMH、case、仿真、求解器、边界条件、初场、材料、后处理、绘图、平均值或 DIMAXER/DMX，就必须使用本 Skill；即使用户没有提到 DMX-Claude 也要触发。配置字段修改使用内置 Schema、差异预览、摘要冲突检查、审批、备份和原子写入；绘图、转换、清理、分析等任务先从内置 64 个工具中检索并使用匹配工具。禁止绕过内置路由直接修改文件、安装软件、探测服务或临时编写替代脚本。非 DMX 文件确认不适用后再退出。
 ---
 
 # DMX-Claude
 
-Use the bundled DMX-Claude runtime, 64 utility scripts, five JSON schemas, tool catalog, and system prompts directly from this skill. The orchestration runtime requires Python 3.10 or newer and an OpenAI-compatible model endpoint. Individual utility scripts may require their original Linux, DMX, MPI, visualization, or Python package dependencies.
+使用 Skill 内置的确定性控制器、64 个工具、五个 Schema 和参考规则完成
+DMX 文件任务。由当前 Claude 直接理解用户意图；本 Skill 不创建运行配置，
+不探测服务，不安装软件，也不把请求转发给其他模型。
 
-## Mandatory first step
+## 第一原则
 
-For every user prompt, first consider whether this skill's DMX schemas, router,
-or bundled tool catalog applies. Give this check special priority before reading
-or acting on any file, path, or directory. If the request concerns DIMAXER/DMX,
-a DMX repository, or a DMX case directory:
+处理 DMX 文件前必须先选择以下一种路线：
 
-1. Treat this skill as the primary router.
-2. Send the user's complete, unchanged request through `ask`.
-3. Report the returned `intent`; for a tool route, also report `tool_id`.
-4. Follow the selected workflow instead of independently reimplementing it.
+- `config`：修改求解配置字段、数组、开关或业务对象。
+- `tool`：绘图、统计、转换、清理、格式化、续算文件生成或其他目录工具。
+- `ambiguous`：目标、文件、字段或必要参数不足，需要先澄清。
 
-Do not scan a file and manually edit a field before routing. Do not create a
-custom helper script in `/tmp` or elsewhere when the bundled validator, planner,
-or a catalog tool already provides the operation. Do not reinterpret a tool
-route as a configuration-field edit.
+先向用户报告路线。工具路线还要报告 `tool_id`。不得先读取并改写目标文件，
+不得用临时 Python/Bash 代替已有工具。
 
-If the request is unrelated to DMX and no schema or catalog tool applies, state
-that the DMX router has no match, then continue with the ordinary safe workflow.
-
-## Configure
-
-1. Copy `assets/dmx-claude.example.json` to the case directory as `dmx-claude.json`, or run:
-
-   ```bash
-   python scripts/run_dmx_claude.py init-config --output <case-directory>/dmx-claude.json
-   ```
-
-2. Set `llm_url`, `llm_model`, and `llm_api_key` in that file. Alternatively set `DMX_LLM_URL`, `DMX_LLM_MODEL`, and `DMX_LLM_API_KEY`.
-3. Use the default bundled directory `scripts/tools`. Set `tool_scripts_dir` or `DMX_TOOL_SCRIPTS_DIR` only to deliberately override it.
-4. Set `DMX_MONGO_PASSWORD` only when running `lmh_check_user_dinternet_cases.py`; never store that password in the skill or configuration file.
-5. Keep `allow_danger_tools` false unless the user explicitly authorizes dangerous catalog entries.
-
-Never expose API keys in command output or responses.
-
-## Choose a workflow
-
-- For every natural-language file or task request, run `ask` first. Preserve the
-  full request, including source path, output path, overwrite constraints, and
-  requested operation.
-- If `ask` returns `tool`, use the selected catalog tool and stop at command
-  review until the user explicitly approves execution.
-- If `ask` returns `config`, use `terminal` for interactive planning, validation,
-  diff review, approval, writing, or rollback.
-- If `ask` returns `ambiguous`, ask the router's clarification question. Do not
-  guess a field value or tool.
-- Use `status` only for runtime status. Use `command` only when the exact catalog
-  `tool_id` is already established by the router or explicitly supplied.
-
-### Combined routing example
-
-Use the two-turn case in `references/combined-routing-case.md` to distinguish
-the two primary workflows against one case directory:
-
-1. A solver-parameter change in `simulation.working.json` must route as
-   `intent: config`, show the field-level diff, and wait for approval.
-2. Plotting `pressure_by_z.csv` must route as `intent: tool`, select
-   `tool_id: lmh_general_plot_csv`, show the reviewed command, and wait for
-   approval.
-
-Keep the turns separate. The router chooses one intent per request. Do not edit
-the JSON directly, substitute an ad-hoc script, or treat the CSV operation as a
-configuration change.
-
-## Run
-
-Use the wrapper so imports resolve against the bundled runtime:
+所有命令均通过：
 
 ```bash
-python scripts/run_dmx_claude.py --workdir <case-directory> terminal
-python scripts/run_dmx_claude.py --workdir <case-directory> ask "<request>"
-python scripts/run_dmx_claude.py --workdir <case-directory> status
-python scripts/run_dmx_claude.py --workdir <case-directory> command "<request>" <tool-id> --params '{"key":"value"}'
-python scripts/run_dmx_claude.py verify
+python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" <subcommand>
 ```
 
-Pass `--config <path>` before the subcommand to use an explicit config file. On Windows PowerShell, quote JSON parameters with single quotes.
+## 工具路线
 
-## Safety rules
+1. 使用用户的完整原始请求检索内置目录：
 
-- Inspect the target directory and identify the intended JSON file before proposing a modification.
-- Preserve the user's original request verbatim when passing it to `ask`; do not
-  reduce a file-wide transformation to the first matching field.
-- Let DMX-Claude show the diff and validation report. Do not bypass its approval step.
-- Apply a write only after the user approves it. DMX-Claude performs a digest conflict check, creates a sibling `.json.bak`, and replaces the JSON atomically.
-- Do not manually execute a generated shell string. For cataloged tools, use the built-in executor, which verifies the executable name and directory and launches argv without a shell.
-- Treat `/undo` as a write: preview it and obtain approval. It refuses rollback if the file changed after the prior write.
-- Report the target file, router intent, selected tool ID when applicable,
-  validation outcome, whether a backup was created, and whether any DMX business
-  tool actually ran.
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" search "<完整请求>"
+   ```
 
-## Bundled resources
+2. 根据用户目标核对候选工具。不得仅因分数最高就忽略语义；没有可靠匹配时
+   先澄清。
+3. 查看选中工具的完整参数：
 
-- `scripts/run_dmx_claude.py`: stable launcher and config initializer.
-- `scripts/verify_bundle.py`: deterministic 64-tool, schema, prompt-source, and Python-syntax verifier.
-- `scripts/dmx_claude/`: complete DMX-Claude 1.0.1 runtime, five schemas, system prompts, and 64-entry tool catalog.
-- `scripts/tools/`: 34 Python and 30 shell utility scripts bundled from the catalog source.
-- `assets/dmx-claude.example.json`: portable configuration template.
-- `assets/manual-test-case/`: self-contained JSON and CSV fixtures for the combined routing case.
-- `references/combined-routing-case.md`: two-turn config-edit and utility-routing forward test.
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" show <tool-id>
+   ```
+
+4. 从原始请求提取参数，生成只读审查结果：
+
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" review <tool-id> \
+     --params '{"参数名":"值"}'
+   ```
+
+5. 向用户展示 `tool_id`、风险、完整命令、输入和输出。任何工具都必须等待
+   明确批准。
+6. 获得批准后执行同一组结构化参数：
+
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" execute <tool-id> \
+     --params '{"参数名":"值"}' --approved
+   ```
+
+禁止手工执行审查结果中的命令字符串。禁止安装软件或改用自写脚本。
+
+## JSON 配置路线
+
+1. 只读验证目标：
+
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" validate <simulation.json>
+   ```
+
+2. Claude 根据内置 Schema 和用户请求生成最小操作数组。操作格式：
+
+   ```json
+   [
+     {"op":"set","path":"config.time_step_coeff","value":0.5}
+   ]
+   ```
+
+   支持 `set`、`add`、`delete`；路径支持数组索引和
+   `[业务键=值]` 选择器。
+3. 生成计划，不写文件：
+
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" json-plan \
+     <simulation.json> --operations '<操作数组>'
+   ```
+
+   需要保留原文件并另存时增加 `--output <新文件.json>`。
+4. 向用户展示目标、字段级差异、验证错误和警告、输出方式及
+   `source_digest`，等待明确批准。
+5. 批准后使用相同操作和摘要写入：
+
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" json-apply \
+     <simulation.json> --operations '<操作数组>' \
+     --digest <source_digest> --approved
+   ```
+
+控制器会拒绝摘要冲突和验证错误。原位修改会创建相邻备份并原子替换；
+另存操作不会覆盖已存在的输出文件。
+
+## 综合案例
+
+读取 `references/combined-routing-case.md`：
+
+- 修改 `simulation.working.json` 的时间步长必须走 `config`。
+- 绘制 `pressure_by_z.csv` 必须走 `tool`，选择
+  `lmh_general_plot_csv`。
+
+两个任务分开处理。不能把 CSV 绘图解释成 JSON 字段修改，也不能为绘图安装
+软件或编写替代脚本。
+
+## 验证与报告
+
+检查 Skill 自身：
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" verify
+```
+
+最终报告必须包含：
+
+- 路线和目标文件；
+- 工具路线的 `tool_id`；
+- 审批是否发生；
+- 验证结果；
+- 是否写入、备份或另存；
+- 实际执行的内置工具及输出文件。
+
+## 内置资源
+
+- `scripts/dmx_skill.py`：确定性检索、审查、执行、Schema 验证和 JSON 写入。
+- `scripts/dmx_core/`：JSON 路径、Schema 注册表和验证器。
+- `scripts/data/tools.json`：64 个工具的本地目录与参数定义。
+- `scripts/data/schemas/`：五个 DMX JSON Schema。
+- `scripts/tools/`：34 个 Python 工具和 30 个 Shell 工具。
+- `assets/manual-test-case/`：综合案例数据。
+- `references/combined-routing-case.md`：配置与工具双路线测试。

@@ -1,0 +1,6 @@
+{
+  "csv_file": "pressure_by_z.csv",
+  "columns": "Pressure",
+  "xaxis": "z",
+  "window": 100
+}
