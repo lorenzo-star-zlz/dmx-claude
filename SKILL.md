@@ -56,18 +56,20 @@ Never expose API keys in command output or responses.
 - Use `status` only for runtime status. Use `command` only when the exact catalog
   `tool_id` is already established by the router or explicitly supplied.
 
-### Required routing example
+### Combined routing example
 
-For a request to remove
-`/cases/t106a_26w_k3/simulations` prefixes from a GUI
-`simulation.json`, preserve the original, and save a new JSON:
+Use the two-turn case in `references/combined-routing-case.md` to distinguish
+the two primary workflows against one case directory:
 
-- Route as `intent: tool`.
-- Select `tool_id: lmh_modify_gui_sim_json`.
-- Preserve the requested source and output constraints.
-- Show the complete reviewed command and wait for approval.
-- Do not directly change `core.work_dir`, ask what it should become, or write a
-  replacement script.
+1. A solver-parameter change in `simulation.working.json` must route as
+   `intent: config`, show the field-level diff, and wait for approval.
+2. Plotting `pressure_by_z.csv` must route as `intent: tool`, select
+   `tool_id: lmh_general_plot_csv`, show the reviewed command, and wait for
+   approval.
+
+Keep the turns separate. The router chooses one intent per request. Do not edit
+the JSON directly, substitute an ad-hoc script, or treat the CSV operation as a
+configuration change.
 
 ## Run
 
@@ -103,3 +105,5 @@ Pass `--config <path>` before the subcommand to use an explicit config file. On 
 - `scripts/dmx_claude/`: complete DMX-Claude 1.0.1 runtime, five schemas, system prompts, and 64-entry tool catalog.
 - `scripts/tools/`: 34 Python and 30 shell utility scripts bundled from the catalog source.
 - `assets/dmx-claude.example.json`: portable configuration template.
+- `assets/manual-test-case/`: self-contained JSON and CSV fixtures for the combined routing case.
+- `references/combined-routing-case.md`: two-turn config-edit and utility-routing forward test.
