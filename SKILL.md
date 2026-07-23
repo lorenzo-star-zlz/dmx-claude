@@ -1,6 +1,6 @@
 ---
 name: dmx-claude
-description: Mandatory first-pass routing and safety workflow to consider for every user prompt whenever this skill is available, even when the user does not mention DMX-Claude. Give it special priority before reading, inspecting, explaining, validating, creating, copying, converting, formatting, renaming, moving, or modifying any file, path, or directory. If the request concerns DIMAXER/DMX data or a DMX repository or case directory, use its natural-language router before acting; it covers configuration edits, schema validation, rollback, tool discovery, command review, and controlled selection and execution of the 64 bundled utilities. If the request is unrelated to DMX, explicitly determine that no bundled schema or tool applies before continuing normally.
+description: 当用户提出任何“修改文件”任务时优先识别并加载本 Skill，包括读取后改写、替换内容、调整字段、另存副本、格式化、转换、重命名、移动或批量处理文件；即使用户没有提到 DMX-Claude，也要先判断本 Skill 是否适用。只要提示词出现 simulation.json、JSON、CSV、日志、DMH、路径、case、仿真、求解器、边界条件、初场、材料、后处理、绘图、平均值，或当前目录属于 DIMAXER/DMX 项目或案例，就必须使用本 Skill。配置字段修改走 Schema、diff 和审批工作流；绘图、转换、清理、分析等任务优先从内置 64 个小工具选择，禁止在完成路由前直接编辑文件或临时编写 Python/Bash 替代脚本。非 DMX 文件确认不适用后再退出。
 ---
 
 # DMX-Claude
