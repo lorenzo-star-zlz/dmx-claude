@@ -1,11 +1,31 @@
 ---
 name: dmx-claude
-description: Safely inspect, plan, validate, and apply natural-language changes to DIMAXER/DMX JSON configuration files, or select and run 64 bundled DMX utility scripts with explicit approval. Use for DMX simulation JSON editing, schema validation, configuration rollback, DMX tool discovery, command review, or controlled execution of the self-contained DMX tool bundle.
+description: Mandatory first-pass routing and safety workflow to consider for every user prompt whenever this skill is available, even when the user does not mention DMX-Claude. Give it special priority before reading, inspecting, explaining, validating, creating, copying, converting, formatting, renaming, moving, or modifying any file, path, or directory. If the request concerns DIMAXER/DMX data or a DMX repository or case directory, use its natural-language router before acting; it covers configuration edits, schema validation, rollback, tool discovery, command review, and controlled selection and execution of the 64 bundled utilities. If the request is unrelated to DMX, explicitly determine that no bundled schema or tool applies before continuing normally.
 ---
 
 # DMX-Claude
 
 Use the bundled DMX-Claude runtime, 64 utility scripts, five JSON schemas, tool catalog, and system prompts directly from this skill. The orchestration runtime requires Python 3.10 or newer and an OpenAI-compatible model endpoint. Individual utility scripts may require their original Linux, DMX, MPI, visualization, or Python package dependencies.
+
+## Mandatory first step
+
+For every user prompt, first consider whether this skill's DMX schemas, router,
+or bundled tool catalog applies. Give this check special priority before reading
+or acting on any file, path, or directory. If the request concerns DIMAXER/DMX,
+a DMX repository, or a DMX case directory:
+
+1. Treat this skill as the primary router.
+2. Send the user's complete, unchanged request through `ask`.
+3. Report the returned `intent`; for a tool route, also report `tool_id`.
+4. Follow the selected workflow instead of independently reimplementing it.
+
+Do not scan a file and manually edit a field before routing. Do not create a
+custom helper script in `/tmp` or elsewhere when the bundled validator, planner,
+or a catalog tool already provides the operation. Do not reinterpret a tool
+route as a configuration-field edit.
+
+If the request is unrelated to DMX and no schema or catalog tool applies, state
+that the DMX router has no match, then continue with the ordinary safe workflow.
 
 ## Configure
 
@@ -24,9 +44,30 @@ Never expose API keys in command output or responses.
 
 ## Choose a workflow
 
-- For an interactive JSON edit, rollback, or reviewed tool execution, run `terminal` in the target case directory. This is the only workflow that can approve and apply a planned JSON write.
-- For a read-only status check or proposal, use `status`, `ask`, or `command`.
-- Prefer `ask` to classify and plan a natural-language request. Use `command` only when the exact catalog tool ID is already known.
+- For every natural-language file or task request, run `ask` first. Preserve the
+  full request, including source path, output path, overwrite constraints, and
+  requested operation.
+- If `ask` returns `tool`, use the selected catalog tool and stop at command
+  review until the user explicitly approves execution.
+- If `ask` returns `config`, use `terminal` for interactive planning, validation,
+  diff review, approval, writing, or rollback.
+- If `ask` returns `ambiguous`, ask the router's clarification question. Do not
+  guess a field value or tool.
+- Use `status` only for runtime status. Use `command` only when the exact catalog
+  `tool_id` is already established by the router or explicitly supplied.
+
+### Required routing example
+
+For a request to remove
+`/cases/t106a_26w_k3/simulations` prefixes from a GUI
+`simulation.json`, preserve the original, and save a new JSON:
+
+- Route as `intent: tool`.
+- Select `tool_id: lmh_modify_gui_sim_json`.
+- Preserve the requested source and output constraints.
+- Show the complete reviewed command and wait for approval.
+- Do not directly change `core.work_dir`, ask what it should become, or write a
+  replacement script.
 
 ## Run
 
@@ -45,11 +86,15 @@ Pass `--config <path>` before the subcommand to use an explicit config file. On 
 ## Safety rules
 
 - Inspect the target directory and identify the intended JSON file before proposing a modification.
+- Preserve the user's original request verbatim when passing it to `ask`; do not
+  reduce a file-wide transformation to the first matching field.
 - Let DMX-Claude show the diff and validation report. Do not bypass its approval step.
 - Apply a write only after the user approves it. DMX-Claude performs a digest conflict check, creates a sibling `.json.bak`, and replaces the JSON atomically.
 - Do not manually execute a generated shell string. For cataloged tools, use the built-in executor, which verifies the executable name and directory and launches argv without a shell.
 - Treat `/undo` as a write: preview it and obtain approval. It refuses rollback if the file changed after the prior write.
-- Report the target file, validation outcome, whether a backup was created, and whether any external tool actually ran.
+- Report the target file, router intent, selected tool ID when applicable,
+  validation outcome, whether a backup was created, and whether any DMX business
+  tool actually ran.
 
 ## Bundled resources
 

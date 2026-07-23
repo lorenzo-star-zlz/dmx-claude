@@ -1,4 +1,4 @@
 interface:
   display_name: "DMX-Claude"
-  short_description: "Safely edit DMX JSON and run reviewed utilities"
-  default_prompt: "Use $dmx-claude to inspect and safely update a DMX JSON configuration."
+  short_description: "Route every DMX file task through safe built-in workflows"
+  default_prompt: "Use $dmx-claude to route this complete file or DMX task before reading, editing, scripting, or executing anything."
