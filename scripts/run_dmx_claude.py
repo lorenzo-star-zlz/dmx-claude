@@ -34,7 +34,7 @@ def main() -> int:
         "mode",
         nargs="?",
         default="terminal",
-        choices=("terminal", "ask", "status", "command", "init-config"),
+        choices=("terminal", "ask", "status", "command", "init-config", "verify"),
     )
     parser.add_argument("arguments", nargs=argparse.REMAINDER)
     args = parser.parse_args()
@@ -44,6 +44,12 @@ def main() -> int:
         init_parser.add_argument("--output", required=True)
         init_args = init_parser.parse_args(args.arguments)
         return _init_config(init_args.output)
+    if args.mode == "verify":
+        if args.arguments:
+            parser.error("verify does not accept additional arguments")
+        from verify_bundle import main as verify_main
+
+        return verify_main()
 
     if args.workdir:
         workdir = Path(args.workdir).expanduser().resolve()

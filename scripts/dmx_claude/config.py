@@ -7,6 +7,9 @@ from pathlib import Path
 from typing import Any
 
 
+DEFAULT_TOOL_SCRIPTS_DIR = str(Path(__file__).resolve().parent.parent / "tools")
+
+
 @dataclass(frozen=True)
 class Settings:
     """Portable runtime configuration for APIs and the local tool executor."""
@@ -16,7 +19,7 @@ class Settings:
     llm_api_key: str = "EMPTY"
     prompt_profile: str = "base"
     timeout_seconds: float = 60.0
-    tool_scripts_dir: str = "/nfs1/scripts"
+    tool_scripts_dir: str = DEFAULT_TOOL_SCRIPTS_DIR
     tool_timeout_seconds: float = 3600.0
     allow_danger_tools: bool = False
 

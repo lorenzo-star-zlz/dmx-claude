@@ -4,7 +4,6 @@
   "llm_api_key": "EMPTY",
   "prompt_profile": "base",
   "timeout_seconds": 60,
-  "tool_scripts_dir": "/nfs1/scripts",
   "tool_timeout_seconds": 3600,
   "allow_danger_tools": false
 }

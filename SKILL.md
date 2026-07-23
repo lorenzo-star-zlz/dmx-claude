@@ -1,11 +1,11 @@
 ---
 name: dmx-claude
-description: Safely inspect, plan, validate, and apply natural-language changes to DIMAXER/DMX JSON configuration files, or select and run cataloged DMX utility scripts with explicit approval. Use for DMX simulation JSON editing, schema validation, configuration rollback, DMX tool discovery, command review, or execution of configured external DMX scripts.
+description: Safely inspect, plan, validate, and apply natural-language changes to DIMAXER/DMX JSON configuration files, or select and run 64 bundled DMX utility scripts with explicit approval. Use for DMX simulation JSON editing, schema validation, configuration rollback, DMX tool discovery, command review, or controlled execution of the self-contained DMX tool bundle.
 ---
 
 # DMX-Claude
 
-Use the bundled DMX-Claude runtime directly from this skill. It requires Python 3.10 or newer and an OpenAI-compatible model endpoint; it has no third-party Python dependencies.
+Use the bundled DMX-Claude runtime, 64 utility scripts, five JSON schemas, tool catalog, and system prompts directly from this skill. The orchestration runtime requires Python 3.10 or newer and an OpenAI-compatible model endpoint. Individual utility scripts may require their original Linux, DMX, MPI, visualization, or Python package dependencies.
 
 ## Configure
 
@@ -16,8 +16,9 @@ Use the bundled DMX-Claude runtime directly from this skill. It requires Python 
    ```
 
 2. Set `llm_url`, `llm_model`, and `llm_api_key` in that file. Alternatively set `DMX_LLM_URL`, `DMX_LLM_MODEL`, and `DMX_LLM_API_KEY`.
-3. Set `tool_scripts_dir` or `DMX_TOOL_SCRIPTS_DIR` to the directory containing the real DMX utility executables when tool execution is needed. The bundled catalog describes these utilities, but the external executables are not bundled.
-4. Keep `allow_danger_tools` false unless the user explicitly authorizes dangerous catalog entries.
+3. Use the default bundled directory `scripts/tools`. Set `tool_scripts_dir` or `DMX_TOOL_SCRIPTS_DIR` only to deliberately override it.
+4. Set `DMX_MONGO_PASSWORD` only when running `lmh_check_user_dinternet_cases.py`; never store that password in the skill or configuration file.
+5. Keep `allow_danger_tools` false unless the user explicitly authorizes dangerous catalog entries.
 
 Never expose API keys in command output or responses.
 
@@ -36,6 +37,7 @@ python scripts/run_dmx_claude.py --workdir <case-directory> terminal
 python scripts/run_dmx_claude.py --workdir <case-directory> ask "<request>"
 python scripts/run_dmx_claude.py --workdir <case-directory> status
 python scripts/run_dmx_claude.py --workdir <case-directory> command "<request>" <tool-id> --params '{"key":"value"}'
+python scripts/run_dmx_claude.py verify
 ```
 
 Pass `--config <path>` before the subcommand to use an explicit config file. On Windows PowerShell, quote JSON parameters with single quotes.
@@ -52,5 +54,7 @@ Pass `--config <path>` before the subcommand to use an explicit config file. On 
 ## Bundled resources
 
 - `scripts/run_dmx_claude.py`: stable launcher and config initializer.
-- `scripts/dmx_claude/`: complete DMX-Claude 1.0.1 runtime, schemas, and tool catalog.
+- `scripts/verify_bundle.py`: deterministic 64-tool, schema, prompt-source, and Python-syntax verifier.
+- `scripts/dmx_claude/`: complete DMX-Claude 1.0.1 runtime, five schemas, system prompts, and 64-entry tool catalog.
+- `scripts/tools/`: 34 Python and 30 shell utility scripts bundled from the catalog source.
 - `assets/dmx-claude.example.json`: portable configuration template.
