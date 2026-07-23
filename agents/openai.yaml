@@ -1,4 +1,4 @@
 interface:
-  display_name: "DMX-Claude"
+  display_name: "DMX File Workflow"
   short_description: "使用本地 Schema 和 64 个内置工具安全处理 DMX 文件"
-  default_prompt: "使用 $dmx-claude 处理这个 DMX 文件任务，先选择配置或工具路线，再审查并等待批准。"
+  default_prompt: "使用 $dmx-file-workflow 处理这个 DMX 文件任务，先选择配置或工具路线，再审查并等待批准。"

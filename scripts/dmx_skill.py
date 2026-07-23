@@ -384,7 +384,7 @@ def verify_bundle() -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="DMX-Claude 本地确定性控制器")
+    parser = argparse.ArgumentParser(description="DMX File Workflow 本地确定性控制器")
     sub = parser.add_subparsers(dest="command", required=True)
     search = sub.add_parser("search")
     search.add_argument("query")

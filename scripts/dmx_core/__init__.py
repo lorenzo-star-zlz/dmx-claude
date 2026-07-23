@@ -1,1 +1,1 @@
-"""Deterministic local helpers for the DMX-Claude skill."""
+"""Deterministic local helpers for the DMX File Workflow skill."""
