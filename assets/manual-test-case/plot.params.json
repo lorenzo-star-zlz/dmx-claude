@@ -2,5 +2,7 @@
   "csv_file": "pressure_by_z.csv",
   "columns": "Pressure",
   "xaxis": "z",
-  "window": 100
+  "window": 100,
+  "output": "pressure.case3.png",
+  "sort_x": true
 }

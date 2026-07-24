@@ -270,13 +270,20 @@
       "group": "后处理绘图",
       "documented": true,
       "risk": "safe",
-      "summary": "绘制单个 CSV 中指定列的图表（输出在脚本目录下）。",
+      "summary": "绘制单个 CSV 的数值曲线，支持末尾 N 点平均、自定义输出路径、非单调 X 警告和按 X 排序绘图。",
       "keywords": [
         "绘图",
         "plot",
         "csv",
         "曲线",
-        "图表"
+        "图表",
+        "平均值",
+        "最后100个点",
+        "最后 N 个点",
+        "末段平均",
+        "稳态平均",
+        "Pressure 随 z",
+        "输出图片"
       ],
       "params": [
         {
@@ -321,17 +328,43 @@
           "required": false,
           "placeholder": "50",
           "help": "最后 N 个点平均"
+        },
+        {
+          "name": "output",
+          "flag": "-o",
+          "label": "输出 PNG",
+          "type": "path",
+          "required": false,
+          "placeholder": "pressure.png",
+          "help": "单列绘图时指定完整输出路径；拒绝覆盖已有文件"
+        },
+        {
+          "name": "output_dir",
+          "flag": "--output-dir",
+          "label": "输出目录",
+          "type": "path",
+          "required": false,
+          "placeholder": "./plots",
+          "help": "多列绘图或使用默认文件名时指定输出目录"
+        },
+        {
+          "name": "sort_x",
+          "flag": "--sort-x",
+          "label": "按 X 排序绘图",
+          "type": "flag",
+          "required": false,
+          "help": "只改变绘图点顺序，末尾 N 点平均仍按 CSV 原始行顺序"
         }
       ],
       "examples": [
         "lmh_general_plot_csv.py data.csv --all",
-        "lmh_general_plot_csv.py data.csv -c 列1 -x 时间 -w 100"
+        "lmh_general_plot_csv.py data.csv -c Pressure -x z -w 100 -o pressure.png --sort-x"
       ],
       "param_source": "bundled",
       "reference": {
         "kind": "bundled",
         "title": "????",
-        "content": "绘制单个 CSV 中指定列的图表（输出在脚本目录下）。\n\n参数：\n- CSV 文件 位置参数（必填）\n- 要绘制的列 -c（可选）：用空格分隔多列\n- X 轴列名 -x（可选）\n- 绘制所有数值列 -a（可选）\n- 平均窗口大小 -w（可选）：最后 N 个点平均\n\n示例：\n- lmh_general_plot_csv.py data.csv --all\n- lmh_general_plot_csv.py data.csv -c 列1 -x 时间 -w 100"
+        "content": "绘制单个 CSV 的数值曲线并计算末尾 N 点平均。支持 -o 指定单列输出 PNG、--output-dir 指定多列输出目录、--sort-x 按 X 排序绘图；排序不改变末尾窗口平均的原始行语义。检测到非单调 X 且未排序时会给出警告，并拒绝覆盖已有输出文件。\n\n示例：\n- lmh_general_plot_csv.py data.csv -c Pressure -x z -w 100 -o pressure.png --sort-x"
       }
     },
     {

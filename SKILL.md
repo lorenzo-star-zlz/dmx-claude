@@ -1,6 +1,6 @@
 ---
 name: dmx-file-workflow
-description: 当用户要求读取、检查、解释、验证、创建、复制、另存、格式化、转换、重命名、移动或修改 DMX 文件和仿真案例时，优先加载本 Skill。只要提示词、文件名或当前目录涉及 simulation.json、JSON、CSV、日志、DMH、case、仿真、求解器、边界条件、初场、材料、后处理、绘图、平均值或 DIMAXER/DMX，就必须使用本 Skill。配置字段修改使用内置 Schema、差异预览、摘要冲突检查、审批、备份和原子写入；绘图、转换、清理、分析等任务先从内置 64 个工具中检索并使用匹配工具。禁止绕过内置路由直接修改文件、安装软件、探测服务或临时编写替代脚本。非 DMX 文件确认不适用后再退出。
+description: 处理 DMX 文件、仿真案例和配套后处理任务。用户一旦提到 simulation.json、JSON、CSV、日志、DMH、case、仿真、求解器、边界条件、初场、材料、路径修改、后处理、绘图、曲线、最后 N 点平均、稳态平均或 DIMAXER/DMX，立即加载本 Skill，并在任何 Read、Bash、Python 或文件写入之前完成路由。配置修改使用内置 Schema、差异预览、摘要冲突检查、审批、备份和原子写入；绘图、转换、清理和分析先检索内置 64 个工具。禁止因任务简单而绕过路由、安装软件、探测服务或临时编写替代脚本。确认属于非 DMX 文件后才退出。
 ---
 
 # DMX File Workflow
@@ -11,14 +11,17 @@ DMX 文件任务。由当前 Claude 直接理解用户意图；本 Skill 不创�
 
 ## 第一原则
 
+命中元数据中的任一触发条件后，第一步必须调用本 Skill。不得先读取目标文件，
+不得先尝试通用 Bash/Python，也不得以“任务很简单”为由绕过路由。
+
 处理 DMX 文件前必须先选择以下一种路线：
 
 - `config`：修改求解配置字段、数组、开关或业务对象。
 - `tool`：绘图、统计、转换、清理、格式化、续算文件生成或其他目录工具。
 - `ambiguous`：目标、文件、字段或必要参数不足，需要先澄清。
 
-先向用户报告路线。工具路线还要报告 `tool_id`。不得先读取并改写目标文件，
-不得用临时 Python/Bash 代替已有工具。
+先确定路线。工具路线还要确定 `tool_id`。不得用临时 Python/Bash 代替已有
+工具。
 
 所有命令均通过：
 
@@ -42,23 +45,42 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" <subcommand>
    python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" show <tool-id>
    ```
 
-4. 从原始请求提取参数，生成只读审查结果：
+4. 从原始请求提取参数，选择用户指定目录作为 `--workdir`，生成只读审查：
 
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" review <tool-id> \
-     --params '{"参数名":"值"}'
+     --params '{"参数名":"值"}' --workdir <工作目录>
    ```
 
-5. 向用户展示 `tool_id`、风险、完整命令、输入和输出。任何工具都必须等待
-   明确批准。
-6. 获得批准后执行同一组结构化参数：
+5. 根据风险决定是否需要额外确认：
+
+   - `safe`：用户原始请求已经明确要求绘制、计算、生成、转换或执行，且没有
+     要求“先展示、等确认”时，原始请求即为授权。完成审查后在同一轮执行，
+     不要额外询问。
+   - `caution`：展示 `tool_id`、工作目录、完整命令、输入输出和风险，等待
+     单独明确批准。
+   - `danger`：在 `caution` 要求之外再次说明破坏范围，批准后还必须使用
+     `--allow-danger`。
+   - 任何覆盖已有文件、删除、移动、安装或远程操作都不能走 `safe` 快路径。
+
+6. `safe` 快路径使用原始请求授权：
 
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" execute <tool-id> \
-     --params '{"参数名":"值"}' --approved
+     --params '{"参数名":"值"}' --workdir <工作目录> \
+     --request-authorized
+   ```
+
+   单独批准后的执行使用：
+
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" execute <tool-id> \
+     --params '{"参数名":"值"}' --workdir <工作目录> --approved
    ```
 
 禁止手工执行审查结果中的命令字符串。禁止安装软件或改用自写脚本。
+如果工具支持输出路径参数，必须尊重用户指定的文件名和目录；如果不支持，
+使用 `--workdir` 控制相对输出位置。不得为了改名而绕过工具。
 
 ## JSON 配置路线
 
@@ -106,6 +128,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/dmx_skill.py" <subcommand>
 - 修改 `simulation.working.json` 的时间步长必须走 `config`。
 - 绘制 `pressure_by_z.csv` 必须走 `tool`，选择
   `lmh_general_plot_csv`。
+- 单列绘图使用 `output` 指定文件；X 轴非单调时报告警告，用户要求按 X
+  排序时使用 `sort_x=true`。排序只影响绘图，不改变最后 N 行平均。
 
 两个任务分开处理。不能把 CSV 绘图解释成 JSON 字段修改，也不能为绘图安装
 软件或编写替代脚本。

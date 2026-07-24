@@ -83,6 +83,14 @@ def _score_tool(query: str, tool: dict[str, Any]) -> tuple[int, list[str]]:
             str(tool.get("group", "")),
             str(tool.get("summary", "")),
             " ".join(str(item) for item in tool.get("keywords", [])),
+            " ".join(
+                " ".join(
+                    str(param.get(key, ""))
+                    for key in ("name", "label", "placeholder", "help")
+                )
+                for param in tool.get("params", [])
+            ),
+            str(tool.get("reference", {}).get("content", "")),
         ]
     ).lower()
     for term in _terms(query):
@@ -179,19 +187,48 @@ def build_command(tool: dict[str, Any], values: dict[str, Any]) -> dict[str, Any
     return {"command": " ".join(parts), "missing": missing, "invalid": invalid}
 
 
-def review_tool(tool_id: str, values: dict[str, Any]) -> dict[str, Any]:
+def _resolve_workdir(workdir: Path | str | None) -> Path:
+    resolved = (
+        Path(workdir).expanduser().resolve()
+        if workdir is not None
+        else Path.cwd().resolve()
+    )
+    if not resolved.is_dir():
+        raise SystemExit(f"工作目录不存在或不是目录：{resolved}")
+    return resolved
+
+
+def _authorized(risk: str, approved: bool, request_authorized: bool) -> bool:
+    if risk == "safe":
+        return approved or request_authorized
+    return approved
+
+
+def review_tool(
+    tool_id: str,
+    values: dict[str, Any],
+    workdir: Path | str | None = None,
+) -> dict[str, Any]:
     tool = tool_by_id(tool_id)
     built = build_command(tool, values)
     blocked = bool(built["missing"] or built["invalid"])
+    risk = str(tool.get("risk", "safe"))
+    resolved_workdir = _resolve_workdir(workdir)
     return {
         "status": "blocked" if blocked else "ready",
         "tool_id": tool_id,
         "summary": tool.get("summary", ""),
-        "risk": tool.get("risk", "safe"),
+        "risk": risk,
         "command": built["command"],
+        "workdir": str(resolved_workdir),
         "missing": built["missing"],
         "invalid": built["invalid"],
-        "requires_approval": True,
+        "requires_approval": risk != "safe",
+        "authorization_mode": (
+            "original-request-or-explicit-approval"
+            if risk == "safe"
+            else "separate-explicit-approval"
+        ),
         "executed": False,
     }
 
@@ -213,18 +250,28 @@ def _tool_argv(tool: dict[str, Any], command: str) -> list[str]:
     return [str(executable), *proposed[1:]]
 
 
-def execute_tool(tool_id: str, values: dict[str, Any], approved: bool, allow_danger: bool) -> dict[str, Any]:
-    review = review_tool(tool_id, values)
-    if review["status"] != "ready" or not approved:
+def execute_tool(
+    tool_id: str,
+    values: dict[str, Any],
+    approved: bool,
+    allow_danger: bool,
+    request_authorized: bool = False,
+    workdir: Path | str | None = None,
+) -> dict[str, Any]:
+    review = review_tool(tool_id, values, workdir)
+    if review["status"] != "ready":
         return review
     tool = tool_by_id(tool_id)
-    if tool.get("risk") == "danger" and not allow_danger:
+    risk = str(tool.get("risk", "safe"))
+    if not _authorized(risk, approved, request_authorized):
+        return {**review, "status": "awaiting-approval", "authorization_missing": True}
+    if risk == "danger" and not allow_danger:
         raise SystemExit("危险工具还需要 --allow-danger")
     argv = _tool_argv(tool, str(review["command"]))
     started = time.monotonic()
     completed = subprocess.run(
         argv,
-        cwd=Path.cwd(),
+        cwd=Path(str(review["workdir"])),
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -242,6 +289,11 @@ def execute_tool(tool_id: str, values: dict[str, Any], approved: bool, allow_dan
         "stderr": completed.stderr,
         "duration_seconds": round(time.monotonic() - started, 3),
         "argv": argv,
+        "authorization": (
+            "separate-explicit-approval"
+            if approved
+            else "original-request"
+        ),
     }
 
 
@@ -341,10 +393,26 @@ def verify_bundle() -> dict[str, Any]:
     actual = {path.name for path in TOOLS_DIR.iterdir() if path.is_file()}
     schemas = {path.name for path in SCHEMA_DIR.glob("*.json")}
     required_schemas = {"boundary.json", "config.json", "material.json", "mmr.json", "soln_init.json"}
+    valid_risks = {"safe", "caution", "danger"}
+    invalid_risks = [
+        str(tool.get("id"))
+        for tool in catalog["tools"]
+        if tool.get("risk", "safe") not in valid_risks
+    ]
+    duplicate_params = [
+        str(tool.get("id"))
+        for tool in catalog["tools"]
+        if len([param.get("name") for param in tool.get("params", [])])
+        != len({param.get("name") for param in tool.get("params", [])})
+    ]
     if expected != actual:
         raise SystemExit(f"工具目录不一致：missing={sorted(expected-actual)} extra={sorted(actual-expected)}")
     if schemas != required_schemas:
         raise SystemExit("Schema 目录不完整")
+    if invalid_risks:
+        raise SystemExit("工具风险等级无效：" + "、".join(invalid_risks))
+    if duplicate_params:
+        raise SystemExit("工具参数名重复：" + "、".join(duplicate_params))
     python_tools = sorted(TOOLS_DIR.glob("*.py"))
     shell_tools = sorted(TOOLS_DIR.glob("*.sh"))
     with warnings.catch_warnings():
@@ -379,6 +447,14 @@ def verify_bundle() -> dict[str, Any]:
         "python_tools": len(python_tools),
         "shell_tools": len(shell_tools),
         "schemas": len(schemas),
+        "risk_counts": {
+            risk: sum(
+                1 for tool in catalog["tools"]
+                if tool.get("risk", "safe") == risk
+            )
+            for risk in sorted(valid_risks)
+        },
+        "safe_fast_path": True,
         "model_or_endpoint_config": 0,
     }
 
@@ -394,9 +470,12 @@ def main() -> int:
     review = sub.add_parser("review")
     review.add_argument("tool_id")
     review.add_argument("--params", required=True)
+    review.add_argument("--workdir")
     execute = sub.add_parser("execute")
     execute.add_argument("tool_id")
     execute.add_argument("--params", required=True)
+    execute.add_argument("--workdir")
+    execute.add_argument("--request-authorized", action="store_true")
     execute.add_argument("--approved", action="store_true")
     execute.add_argument("--allow-danger", action="store_true")
     validate = sub.add_parser("validate")
@@ -419,9 +498,24 @@ def main() -> int:
     elif args.command == "show":
         _emit(tool_by_id(args.tool_id))
     elif args.command == "review":
-        _emit(review_tool(args.tool_id, _json_argument(args.params)))
+        _emit(
+            review_tool(
+                args.tool_id,
+                _json_argument(args.params),
+                args.workdir,
+            )
+        )
     elif args.command == "execute":
-        _emit(execute_tool(args.tool_id, _json_argument(args.params), args.approved, args.allow_danger))
+        _emit(
+            execute_tool(
+                args.tool_id,
+                _json_argument(args.params),
+                args.approved,
+                args.allow_danger,
+                args.request_authorized,
+                args.workdir,
+            )
+        )
     elif args.command == "validate":
         _emit(validate_file(Path(args.file).expanduser().resolve()))
     elif args.command == "json-plan":

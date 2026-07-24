@@ -137,9 +137,20 @@ def main() -> int:
     parser.add_argument("-x", "--xaxis")
     parser.add_argument("-a", "--all", action="store_true")
     parser.add_argument("-w", "--window", type=int, default=50)
+    parser.add_argument("-o", "--output", help="单列绘图的输出 PNG 路径")
+    parser.add_argument("--output-dir", help="多列或默认命名图片的输出目录")
+    parser.add_argument(
+        "--sort-x",
+        action="store_true",
+        help="仅按 X 值排序绘图点；末尾窗口平均仍按 CSV 原始行顺序计算",
+    )
     args = parser.parse_args()
     if args.window <= 0:
         parser.error("window 必须大于 0")
+    if args.output and args.output_dir:
+        parser.error("--output 和 --output-dir 不能同时使用")
+    if args.sort_x and not args.xaxis:
+        parser.error("--sort-x 必须与 --xaxis 一起使用")
     source = Path(args.csv_file).expanduser().resolve()
     if not source.is_file():
         parser.error(f"CSV 不存在：{source}")
@@ -158,8 +169,27 @@ def main() -> int:
     missing = [name for name in columns if name not in available]
     if missing:
         parser.error("列不存在：" + "、".join(missing))
+    if args.output and len(columns) != 1:
+        parser.error("--output 只适用于单列绘图；多列请使用 --output-dir")
 
-    results = []
+    output_dir = (
+        Path(args.output_dir).expanduser().resolve()
+        if args.output_dir
+        else Path.cwd().resolve()
+    )
+    if not output_dir.is_dir():
+        parser.error(f"输出目录不存在或不是目录：{output_dir}")
+    explicit_output = (
+        Path(args.output).expanduser().resolve()
+        if args.output
+        else None
+    )
+    if explicit_output and not explicit_output.parent.is_dir():
+        parser.error(f"输出文件的父目录不存在：{explicit_output.parent}")
+    if explicit_output and explicit_output.suffix.lower() != ".png":
+        parser.error("--output 必须使用 .png 扩展名")
+
+    plans = []
     for column in columns:
         pairs = []
         for index, row in enumerate(rows):
@@ -175,21 +205,62 @@ def main() -> int:
         window = min(args.window, len(pairs))
         average = sum(value for _, value in pairs[-window:]) / window
         suffix = f"avg{window}" if window == args.window else "avg_all"
-        output = Path.cwd() / f"{column}_{suffix}.png"
+        output = explicit_output or (output_dir / f"{column}_{suffix}.png")
+        non_monotonic = bool(
+            args.xaxis
+            and any(
+                current[0] < previous[0]
+                for previous, current in zip(pairs, pairs[1:])
+            )
+        )
+        plot_pairs = sorted(pairs, key=lambda item: item[0]) if args.sort_x else pairs
+        notices = []
+        if non_monotonic and not args.sort_x:
+            notices.append(
+                "X 轴数据不是单调递增，当前按 CSV 行顺序连线；"
+                "如需按 X 排序绘图，请使用 --sort-x"
+            )
+        plans.append(
+            {
+                "column": column,
+                "pairs": pairs,
+                "plot_pairs": plot_pairs,
+                "window": window,
+                "average": average,
+                "output_path": output,
+                "non_monotonic_x": non_monotonic,
+                "warnings": notices,
+            }
+        )
+
+    outputs = [plan["output_path"] for plan in plans]
+    if len(outputs) != len(set(outputs)):
+        parser.error("多个绘图结果解析到了同一个输出文件")
+    existing = [str(path) for path in outputs if path.exists()]
+    if existing:
+        parser.error("拒绝覆盖已有输出文件：" + "、".join(existing))
+
+    results = []
+    for plan in plans:
+        plot_pairs = plan["plot_pairs"]
+        output = plan["output_path"]
         draw_plot(
-            [item[0] for item in pairs],
-            [item[1] for item in pairs],
-            average,
+            [item[0] for item in plot_pairs],
+            [item[1] for item in plot_pairs],
+            plan["average"],
             output,
         )
         results.append(
             {
-                "column": column,
+                "column": plan["column"],
                 "xaxis": args.xaxis or "index",
-                "rows": len(pairs),
-                "window": window,
-                "average": average,
+                "rows": len(plan["pairs"]),
+                "window": plan["window"],
+                "average": plan["average"],
                 "output": str(output),
+                "sorted_x_for_plot": bool(args.sort_x),
+                "non_monotonic_x": plan["non_monotonic_x"],
+                "warnings": plan["warnings"],
             }
         )
     print(

@@ -25,16 +25,37 @@ class DMXSkillTest(unittest.TestCase):
 
     def test_plot_request_matches_bundled_tool(self) -> None:
         result = dmx_skill.search_tools(
-            "绘制 pressure_by_z.csv 中 Pressure 随 z 的变化曲线，最后 100 个点计算平均值"
+            "绘制 pressure_by_z.csv 中 Pressure 随 z 的变化曲线，"
+            "计算最后 100 个点的末段稳态平均并保存图片"
         )
         self.assertEqual(result["matches"][0]["tool_id"], "lmh_general_plot_csv")
 
-    def test_review_never_executes(self) -> None:
+    def test_safe_review_uses_original_request_authorization(self) -> None:
         params = json.loads((ASSETS / "plot.params.json").read_text(encoding="utf-8"))
         result = dmx_skill.review_tool("lmh_general_plot_csv", params)
         self.assertEqual(result["status"], "ready")
-        self.assertTrue(result["requires_approval"])
+        self.assertFalse(result["requires_approval"])
+        self.assertEqual(
+            result["authorization_mode"], "original-request-or-explicit-approval"
+        )
         self.assertFalse(result["executed"])
+
+    def test_safe_tool_still_requires_an_authorization_source(self) -> None:
+        params = json.loads((ASSETS / "plot.params.json").read_text(encoding="utf-8"))
+        result = dmx_skill.execute_tool(
+            "lmh_general_plot_csv",
+            params,
+            approved=False,
+            allow_danger=False,
+        )
+        self.assertEqual(result["status"], "awaiting-approval")
+        self.assertTrue(result["authorization_missing"])
+
+    def test_risk_authorization_policy(self) -> None:
+        self.assertTrue(dmx_skill._authorized("safe", False, True))
+        self.assertFalse(dmx_skill._authorized("caution", False, True))
+        self.assertFalse(dmx_skill._authorized("danger", False, True))
+        self.assertTrue(dmx_skill._authorized("caution", True, False))
 
     def test_plot_executes_without_changing_source(self) -> None:
         params = json.loads((ASSETS / "plot.params.json").read_text(encoding="utf-8"))
@@ -43,25 +64,63 @@ class DMXSkillTest(unittest.TestCase):
             source = root / "pressure_by_z.csv"
             shutil.copy2(ASSETS / "pressure_by_z.csv", source)
             before = hashlib.sha256(source.read_bytes()).hexdigest()
-            previous = Path.cwd()
-            try:
-                import os
-
-                os.chdir(root)
-                result = dmx_skill.execute_tool(
-                    "lmh_general_plot_csv", params, approved=True, allow_danger=False
-                )
-            finally:
-                os.chdir(previous)
+            result = dmx_skill.execute_tool(
+                "lmh_general_plot_csv",
+                params,
+                approved=False,
+                allow_danger=False,
+                request_authorized=True,
+                workdir=root,
+            )
             self.assertEqual(result["status"], "completed")
+            self.assertEqual(result["authorization"], "original-request")
             self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), before)
-            output = root / "Pressure_avg100.png"
+            output = root / "pressure.case3.png"
             self.assertTrue(output.is_file())
             self.assertEqual(output.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
             payload = json.loads(result["stdout"])
             self.assertAlmostEqual(
                 payload["results"][0]["average"], 3329.31609616, places=8
             )
+            self.assertTrue(payload["results"][0]["sorted_x_for_plot"])
+            self.assertTrue(payload["results"][0]["non_monotonic_x"])
+            self.assertEqual(payload["results"][0]["warnings"], [])
+
+    def test_plot_warns_for_unsorted_x_and_refuses_overwrite(self) -> None:
+        params = json.loads((ASSETS / "plot.params.json").read_text(encoding="utf-8"))
+        params["output"] = "unsorted.png"
+        params["sort_x"] = False
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            shutil.copy2(ASSETS / "pressure_by_z.csv", root / "pressure_by_z.csv")
+            first = dmx_skill.execute_tool(
+                "lmh_general_plot_csv",
+                params,
+                approved=False,
+                allow_danger=False,
+                request_authorized=True,
+                workdir=root,
+            )
+            self.assertEqual(first["status"], "completed")
+            payload = json.loads(first["stdout"])
+            self.assertTrue(payload["results"][0]["warnings"])
+            second = dmx_skill.execute_tool(
+                "lmh_general_plot_csv",
+                params,
+                approved=False,
+                allow_danger=False,
+                request_authorized=True,
+                workdir=root,
+            )
+            self.assertEqual(second["status"], "failed")
+            self.assertIn("拒绝覆盖已有输出文件", second["stderr"])
+
+    def test_workdir_must_exist(self) -> None:
+        params = json.loads((ASSETS / "plot.params.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as temporary:
+            missing = Path(temporary) / "missing"
+            with self.assertRaises(SystemExit):
+                dmx_skill.review_tool("lmh_general_plot_csv", params, missing)
 
     def test_json_plan_and_apply(self) -> None:
         operations = json.loads(
